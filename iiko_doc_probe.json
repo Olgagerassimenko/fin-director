@@ -1,85 +1,62 @@
 {
- "снято": "2026-11-30 06:21 UTC",
- "контрагент": "100-",
- "период": [
-  "2025-01-01",
-  "2026-11-30"
- ],
- "поля": {
-  "TRANSACTIONS": "HTTP 404",
-  "SALES": "HTTP 404",
-  "GOODS_MOTION": "HTTP 404",
-  "DELIVERIES": "HTTP 404"
+ "снято": "2026-11-30 06:27 UTC",
+ "искали": {
+  "контрагент": "100-",
+  "номер": "0001",
+  "период": [
+   "2025-03-01",
+   "2025-04-30"
+  ]
  },
- "пробы": {
-  "номер документа": {
-   "ошибка": "HTTP 400",
-   "текст": "java.lang.IllegalArgumentException: Unknown OLAP field 'DocumentNumber'\n"
-  },
-  "номер документа 2": {
-   "ошибка": "HTTP 400",
-   "текст": "java.lang.IllegalArgumentException: Unknown OLAP field 'Document.Number'\n"
-  },
-  "автор": {
-   "ошибка": "HTTP 400",
-   "текст": "java.lang.IllegalArgumentException: Unknown OLAP field 'Author'\n"
-  },
-  "автор 2": {
-   "ошибка": "HTTP 400",
-   "текст": "java.lang.IllegalArgumentException: Unknown OLAP field 'CreatedUser'\n"
-  },
-  "пользователь": {
-   "ошибка": "HTTP 400",
-   "текст": "java.lang.IllegalArgumentException: Unknown OLAP field 'User.Name'\n"
-  },
-  "контрагент и тип": {
-   "строк": 6,
-   "примеры": [
-    {
-     "Counteragent.Name": "100-Crave (Сейфуллина 416)",
-     "Sum.Incoming": 57866376,
-     "TransactionType": "CUSTOM"
-    },
-    {
-     "Counteragent.Name": "100-Crave (Сейфуллина 416)",
-     "Sum.Incoming": 34824567,
-     "TransactionType": "PAYIN"
-    },
-    {
-     "Counteragent.Name": "100-Crave (Сейфуллина 416)",
-     "Sum.Incoming": 829811,
-     "TransactionType": "OUTGOING_SERVICE"
-    },
-    {
-     "Counteragent.Name": "100-Сrave cafe (Cейфуллина): CV Склад ГП с Фуд завода",
-     "Sum.Incoming": 0,
-     "TransactionType": "CUSTOM"
-    },
-    {
-     "Counteragent.Name": "100-Сrave cafe (Cейфуллина): CV Склад ГП с Фуд завода",
-     "Sum.Incoming": 24357091,
-     "TransactionType": "OUTGOING_INVOICE"
-    },
-    {
-     "Counteragent.Name": "100-Сrave cafe (Cейфуллина): CV Склад ГП с Фуд завода",
-     "Sum.Incoming": 35997621,
-     "TransactionType": "OUTGOING_INVOICE_REVENUE"
-    }
-   ]
-  }
- },
- "документы": {
-  "/resto/api/v2/documents/export/outgoingInvoice": {
-   "код": 404,
-   "начало": "HTTP 404 Not Found /resto/api/v2/documents/export/outgoingInvoice"
-  },
-  "/resto/api/v2/documents/export/incomingInvoice": {
-   "код": 404,
-   "начало": "HTTP 404 Not Found /resto/api/v2/documents/export/incomingInvoice"
-  },
+ "контрагентов_в_справочнике": 2609,
+ "эндпоинты": {
   "/resto/api/documents/export/outgoingInvoice": {
    "код": 200,
-   "начало": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><outgoingInvoiceDtoes><document><id>ff6b3074-3e77-1ff6-01a0-a88a2d34a14a</id><documentNumber>49629</documentNumber><dateIncoming>2026-09-18T00:00:00+05:00</dateIncoming><useDefaultDocumentTime>false</useDefaultDocumentTime><status>DELETED</status><accountToCode>5.01</accountToCode><revenueAccountCode>4.01</revenueAccountCode><accountToId>97036"
-  }
- }
+   "теги": [
+    "id",
+    "documentNumber",
+    "dateIncoming",
+    "useDefaultDocumentTime",
+    "status",
+    "accountToCode",
+    "revenueAccountCode",
+    "accountToId",
+    "revenueAccountId",
+    "defaultStoreId",
+    "defaultStoreCode",
+    "counteragentId",
+    "counteragentCode",
+    "conceptionId",
+    "conceptionCode",
+    "comment",
+    "items"
+   ]
+  },
+  "/resto/api/documents/export/incomingInvoice": {
+   "код": 200,
+   "теги": [
+    "id",
+    "transportInvoiceNumber",
+    "incomingDate",
+    "useDefaultDocumentTime",
+    "dueDate",
+    "supplier",
+    "defaultStore",
+    "invoice",
+    "dateIncoming",
+    "documentNumber",
+    "comment",
+    "conception",
+    "conceptionCode",
+    "status",
+    "distributionAlgorithm",
+    "items"
+   ]
+  },
+  "/resto/api/documents/export/outgoingService": 404,
+  "/resto/api/documents/export/incomingService": 404,
+  "/resto/api/documents/export/writeoff": 404,
+  "/resto/api/documents/export/productionDocument": 404
+ },
+ "найдено": []
 }
