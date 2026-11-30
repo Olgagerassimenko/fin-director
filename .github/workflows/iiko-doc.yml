@@ -1,0 +1,119 @@
+name: Айко — поиск документа и его автора
+
+# Разовый прогон: из облака айко недоступен, поэтому спрашиваем его отсюда.
+# Шаг 1 — какие поля вообще есть в отчётах этой базы (ищем номер документа и автора).
+# Шаг 2 — пробуем собрать отчёт по документам контрагента из входных данных.
+# Только чтение. Результат кладём файлом в репозиторий.
+
+on:
+  workflow_dispatch:
+    inputs:
+      counteragent:
+        description: "Часть названия контрагента"
+        default: "100-"
+      date_from:
+        description: "Дата с"
+        default: "2025-01-01"
+      date_to:
+        description: "Дата по"
+        default: "2026-11-30"
+
+permissions:
+  contents: write
+
+jobs:
+  doc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install requests
+      - name: "Спросить айко"
+        env:
+          CA: ${{ inputs.counteragent }}
+          D1: ${{ inputs.date_from }}
+          D2: ${{ inputs.date_to }}
+        run: |
+          python - <<'PY'
+          import json, os, re, hashlib, warnings, requests, datetime
+          warnings.filterwarnings("ignore")
+          src = open("iiko_export.py", encoding="utf-8").read()
+          URL   = re.search(r'URL\s*=\s*"([^"]+)"', src).group(1)
+          LOGIN = re.search(r'LOGIN\s*=\s*"([^"]+)"', src).group(1)
+          PASS  = re.search(r'PASS\s*=\s*"([^"]+)"', src).group(1)
+          CA, D1, D2 = os.environ["CA"], os.environ["D1"], os.environ["D2"]
+          s = requests.Session()
+          tok = s.get(f"{URL}/resto/api/auth",
+                      params={"login": LOGIN, "pass": hashlib.sha1(PASS.encode()).hexdigest()},
+                      verify=False, timeout=60).text.strip().strip('"')
+          H = {"Cookie": f"key={tok}", "Content-Type": "application/json"}
+          out = {"снято": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+                 "контрагент": CA, "период": [D1, D2]}
+
+          # 1. Какие поля есть в отчётах этой базы
+          out["поля"] = {}
+          for rt in ("TRANSACTIONS", "SALES", "GOODS_MOTION", "DELIVERIES"):
+              try:
+                  r = s.get(f"{URL}/resto/api/v2/reports/olap/fields",
+                            params={"key": tok, "reportType": rt}, verify=False, timeout=120)
+                  out["поля"][rt] = r.json() if r.status_code == 200 else f"HTTP {r.status_code}"
+              except Exception as e:
+                  out["поля"][rt] = f"{type(e).__name__}: {e}"
+
+          # 2. Пробуем группировки, где может оказаться номер документа и автор
+          def olap(groups, aggs=("Sum.Incoming",), flt=None):
+              body = {"reportType": "TRANSACTIONS", "buildSummary": "true",
+                      "groupByRowFields": list(groups), "aggregateFields": list(aggs),
+                      "filters": {"DateTime.DateTyped": {"filterType": "DateRange",
+                                   "periodType": "CUSTOM", "from": D1, "to": D2,
+                                   "includeLow": True, "includeHigh": True}}}
+              if flt: body["filters"].update(flt)
+              r = s.post(f"{URL}/resto/api/v2/reports/olap", headers=H,
+                         data=json.dumps(body), verify=False, timeout=300)
+              if r.status_code != 200:
+                  return {"ошибка": f"HTTP {r.status_code}", "текст": r.text[:200]}
+              return r.json().get("data", [])
+
+          out["пробы"] = {}
+          for name, groups in [
+              ("номер документа", ["DocumentNumber", "Counteragent.Name"]),
+              ("номер документа 2", ["Document.Number", "Counteragent.Name"]),
+              ("автор", ["Author", "Counteragent.Name"]),
+              ("автор 2", ["CreatedUser", "Counteragent.Name"]),
+              ("пользователь", ["User.Name", "Counteragent.Name"]),
+              ("контрагент и тип", ["Counteragent.Name", "TransactionType"]),
+          ]:
+              res = olap(groups)
+              if isinstance(res, list):
+                  res = [x for x in res if CA.lower() in str(x.get("Counteragent.Name") or "").lower()]
+                  out["пробы"][name] = {"строк": len(res), "примеры": res[:15]}
+              else:
+                  out["пробы"][name] = res
+
+          # 3. Выгрузка документов по контрагенту, если такой эндпоинт отвечает
+          out["документы"] = {}
+          for ep in ("/resto/api/v2/documents/export/outgoingInvoice",
+                     "/resto/api/v2/documents/export/incomingInvoice",
+                     "/resto/api/documents/export/outgoingInvoice"):
+              try:
+                  r = s.get(f"{URL}{ep}", params={"key": tok, "from": D1, "to": D2},
+                            verify=False, timeout=300)
+                  out["документы"][ep] = {"код": r.status_code, "начало": r.text[:400]}
+              except Exception as e:
+                  out["документы"][ep] = f"{type(e).__name__}: {e}"
+
+          json.dump(out, open("iiko_doc_probe.json", "w", encoding="utf-8"),
+                    ensure_ascii=False, indent=1)
+          print(json.dumps({k: (v if k != "поля" else "см. файл") for k, v in out.items()},
+                           ensure_ascii=False)[:3000])
+          PY
+      - name: "Сохранить результат"
+        run: |
+          git config user.name "pulse-bot"
+          git config user.email "pulse@fz.local"
+          git add iiko_doc_probe.json
+          git commit -m "Айко: разведка по документу и автору [skip ci]" || echo "без изменений"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
