@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДДС план-факт · Фуд Завод</title>
+<script src="pf_data.js?v=1" onerror="window.PF_DATA=null"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#18233d;color:#f1f5f9;min-height:100vh}
+.hdr{display:flex;align-items:center;gap:10px;padding:14px 28px;border-bottom:1px solid #1e293b;flex-wrap:wrap}
+.back{font-size:12px;color:#9db0c9;text-decoration:none;padding:5px 10px;border:1px solid #1e293b;border-radius:8px}
+.back:hover{color:#a78bfa;border-color:#7c3aed}
+.hdr-title{font-size:16px;font-weight:800;margin-left:6px}
+.hdr-badge{margin-left:auto;font-size:19px;font-weight:800;color:#04160e;background:#22e08a;border:1px solid #16a34a;border-radius:22px;padding:9px 20px}
+.upd{font-size:11px;color:#64748b;padding:8px 28px 0}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 28px 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr}}
+.kpi{border-radius:18px;padding:18px 20px;border:1px solid #27354f;background:linear-gradient(135deg,#1b2742,#15203a)}
+.kpi.p{border-color:#60a5fa55}.kpi.f{border-color:#f8717155}.kpi.g{border-color:#fbbf2455}.kpi.c{border-color:#34d39955}
+.kpi-icon{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#94a3b8;margin-bottom:7px}
+.kpi-num{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.kpi.p .kpi-num{color:#93c5fd}.kpi.f .kpi-num{color:#fca5a5}.kpi.g .kpi-num{color:#fbbf24}.kpi.c .kpi-num{color:#34d399}
+.kpi-sub{font-size:11.5px;color:#7a8ba6;margin-top:7px;line-height:1.45}
+.mb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:20px 28px 0}
+.yr{font-size:11px;color:#64748b;font-weight:700;margin:0 4px 0 8px}
+.mo{font-size:12.5px;font-weight:700;color:#cbd5e1;background:#1b2742;border:1px solid #27354f;border-radius:9px;padding:6px 11px;cursor:pointer}
+.mo:hover{border-color:#7c3aed}
+.mo.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.mo.fu{color:#64748b}
+.sec{padding:22px 28px 0}
+.sec h2{font-size:14px;font-weight:800;margin-bottom:4px}
+.sec .hint{font-size:12px;color:#7a8ba6;margin-bottom:10px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8ea0ba;font-weight:700;padding:7px 8px;border-bottom:1px solid #27354f;white-space:nowrap}
+td{padding:6px 8px;border-top:1px solid #1e293b}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;border-top:2px solid #27354f;background:#16213a}
+.wrap{background:#141f38;border:1px solid #1e293b;border-radius:14px;overflow:auto}
+.pos{color:#34d399}.neg{color:#f87171}.mut{color:#64748b}
+.wk{background:#16213a;font-weight:700;color:#cbd5e1}
+.tod td{background:#1f2b49}
+.ftr{padding:26px 28px 40px;font-size:11.5px;color:#64748b;line-height:1.6}
+.ftr a{color:#a78bfa}
+.nd{padding:40px 28px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <a class="back" href="index.html">← Пульс</a>
+  <span class="hdr-title">💰 ДДС план-факт</span>
+  <span class="hdr-badge" id="bal">—</span>
+</div>
+<div class="upd" id="upd"></div>
+<div id="content" style="display:none">
+  <div class="hero">
+    <div class="kpi p"><div class="kpi-icon">План выплат</div><div class="kpi-num" id="k-plan">—</div><div class="kpi-sub" id="k-plan-s"></div></div>
+    <div class="kpi f"><div class="kpi-icon">Факт выплат</div><div class="kpi-num" id="k-fact">—</div><div class="kpi-sub" id="k-fact-s"></div></div>
+    <div class="kpi g"><div class="kpi-icon">Разница</div><div class="kpi-num" id="k-diff">—</div><div class="kpi-sub" id="k-diff-s"></div></div>
+    <div class="kpi c"><div class="kpi-icon">Поступления</div><div class="kpi-num" id="k-in">—</div><div class="kpi-sub" id="k-in-s"></div></div>
+  </div>
+  <div class="mb" id="mb"></div>
+  <div class="sec"><h2>По статьям</h2><div class="hint" id="h-cat"></div><div class="wrap"><table id="t-cat"></table></div></div>
+  <div class="sec"><h2>По дням</h2><div class="hint">Остаток — деньги на конец дня по всем счетам Фуд Завода, кроме кредитных. Недели — как в плане: первая со 1-го числа до воскресенья, дальше пн–вс.</div><div class="wrap"><table id="t-day"></table></div></div>
+  <div class="sec"><h2>Поступления от покупателей</h2><div class="hint">Приход выручки на счета по проводкам O·ERP. Покупатель — по номеру в названии контрагента, точки сетей сведены.</div><div class="wrap"><table id="t-in"></table></div></div>
+  <div class="ftr" id="ftr"></div>
+</div>
+<div class="nd" id="nd" style="display:none">Снимок ещё не собрался.</div>
+<script>
+(function(){
+var D=window.PF_DATA;
+if(!D){document.getElementById('nd').style.display='';return;}
+document.getElementById('content').style.display='';
+var MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+var MS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+var P=function(n){return String(n).padStart(2,'0')};
+var BASE=new Date(D.base+'T00:00:00'), TODAY=D.today, DAY=864e5;
+var iso=function(d){return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())};
+var idxOf=function(k){return Math.round((new Date(k+'T00:00:00')-BASE)/DAY)};
+var dateOf=function(i){return new Date(BASE.getTime()+i*DAY)};
+var HOL={}; D.hol.forEach(function(h){HOL[h]=1});
+var fmt=function(v){v=Math.round(v||0);var s=Math.abs(v).toLocaleString('ru-RU');return (v<0?'−':'')+s};
+var mln=function(v){var a=Math.abs(v);return (v<0?'−':'')+(a>=1e6?(a/1e6).toFixed(1).replace('.',',')+' млн':Math.round(a).toLocaleString('ru-RU'))};
+var esc=function(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+
+/* ── факт по дням и статьям ── */
+var FACT={}; D.fact.forEach(function(r){ (FACT[r[0]]=FACT[r[0]]||{})[r[1]]=(FACT[r[0]][r[1]]||0)+r[2]; });
+var INC={};  D.inc.forEach(function(r){ (INC[r[0]]=INC[r[0]]||{})[r[1]]=(INC[r[0]][r[1]]||0)+r[2]; });
+var CASH={}; D.cash.days.forEach(function(r){CASH[r[0]]={i:r[1],o:r[2]}});
+
+/* остаток на конец дня i */
+var CUM=(function(){var m={},b=D.cash.open,mx=0;D.cash.days.forEach(function(r){if(r[0]>mx)mx=r[0]});
+ for(var i=0;i<=mx;i++){var c=CASH[i];if(c)b+=c.i-c.o;m[i]=b}return {m:m,max:mx,last:b}})();
+
+/* ── план месяца по шаблону недели ── */
+function wkOf(d,first){return Math.min(5, Math.floor((d.getDate() + (first===0?7:first) - 2)/7) + 1)}
+function monthPlan(y,mo){
+  var f=new Date(y,mo,1), last=new Date(y,mo+1,0), first=f.getDay(), nd=last.getDate();
+  var mw=Math.min(5, Math.floor((nd + (first===0?7:first) - 2)/7) + 1);
+  var days=[];
+  for(var dd=1;dd<=nd;dd++){var d=new Date(y,mo,dd),k=iso(d),dow=d.getDay();
+    days.push({d:d,k:k,wk:wkOf(d,first),
+      wd:(dow>=1&&dow<=5&&!HOL[k]), rd:((dow===2||dow===4)&&!HOL[k])});}
+  var cnt={};
+  days.forEach(function(o){var c=cnt[o.wk]=cnt[o.wk]||{nw:0,nr:0,na:0};if(o.wd)c.nw++;if(o.rd)c.nr++;c.na++});
+  var tm={};
+  D.tpl.forEach(function(t){var w=Math.min(t[0],mw);(tm[w]=tm[w]||{})[t[1]]=((tm[w]||{})[t[1]]||0)+t[2]});
+  days.forEach(function(o){o.plan={}});
+  Object.keys(tm).forEach(function(w){
+    Object.keys(tm[w]).forEach(function(cat){
+      var amt=tm[w][cat], c=cnt[w]||{nw:0,nr:0,na:0};
+      var mode = (cat==='Закуп сырья и упаковки'&&c.nr>0)?'rd':(c.nw>0?'wd':'all');
+      var pool=days.filter(function(o){return o.wk==w && (mode==='all'||o[mode])});
+      if(!pool.length)return;
+      var per=amt/pool.length;
+      pool.forEach(function(o){o.plan[cat]=(o.plan[cat]||0)+per});
+    });
+  });
+  return days;
+}
+
+/* ── месяцы ── */
+var MONTHS=(function(){var a=[],d=new Date(2026,9,1);while(d<new Date(2028,0,1)){a.push(iso(d));d=new Date(d.getFullYear(),d.getMonth()+1,1)}return a})();
+var CM=TODAY.slice(0,8)+'01';
+var S={m:CM};
+
+function chips(){
+  var y=null;
+  document.getElementById('mb').innerHTML=MONTHS.map(function(k){
+    var d=new Date(k+'T00:00:00'),pre='';
+    if(d.getFullYear()!==y){pre='<span class="yr">'+d.getFullYear()+'</span>';y=d.getFullYear()}
+    return pre+'<button class="mo'+(k===S.m?' on':'')+(k>CM?' fu':'')+'" data-m="'+k+'">'+MS[d.getMonth()]+'</button>';
+  }).join('');
+  [].forEach.call(document.querySelectorAll('#mb .mo'),function(b){b.onclick=function(){S.m=b.dataset.m;chips();draw()}});
+}
+
+function draw(){
+  var d0=new Date(S.m+'T00:00:00'), y=d0.getFullYear(), mo=d0.getMonth();
+  var days=monthPlan(y,mo), cats=D.cats.slice();
+  var rows={}, tp=0, tf=0, tin=0;
+  days.forEach(function(o){
+    var i=idxOf(o.k), isPast=o.k<=TODAY;
+    Object.keys(o.plan).forEach(function(c){var z=rows[c]=rows[c]||{p:0,f:0};z.p+=o.plan[c];tp+=o.plan[c]});
+    var fd=FACT[i]||{};
+    Object.keys(fd).forEach(function(ci){var c=cats[ci]||('статья '+ci);var z=rows[c]=rows[c]||{p:0,f:0};z.f+=fd[ci];tf+=fd[ci]});
+    var ind=INC[i]||{}; Object.keys(ind).forEach(function(k){tin+=ind[k]});
+    o.i=i; o.isPast=isPast;
+  });
+  var partial = S.m===CM;
+  /* KPI */
+  document.getElementById('k-plan').textContent=mln(tp);
+  document.getElementById('k-plan-s').textContent='весь '+MN[mo].toLowerCase()+' по шаблону недели';
+  document.getElementById('k-fact').textContent=mln(tf);
+  document.getElementById('k-fact-s').textContent=partial?('1–'+TODAY.slice(8)+'.'+TODAY.slice(5,7)+', месяц не закрыт'):'за месяц';
+  var diff=tf-tp, de=document.getElementById('k-diff');
+  de.textContent=mln(diff); de.className='kpi-num';
+  document.getElementById('k-diff-s').textContent=diff<0?'заплатили меньше плана':'заплатили больше плана';
+  document.getElementById('k-in').textContent=mln(tin);
+  document.getElementById('k-in-s').textContent='от покупателей на счета';
+  document.getElementById('bal').textContent=fmt(CUM.last)+' ₸';
+  document.getElementById('h-cat').innerHTML='План — недельный шаблон, разложенный по календарю '+MN[mo].toLowerCase()+' '+y+'. '
+    +(partial?'Факт — по '+TODAY.split('-').reverse().join('.')+' включительно, поэтому ниже плана он закономерно.':'Факт — за весь месяц.');
+
+  /* статьи */
+  var list=Object.keys(rows).sort(function(a,b){return (rows[b].f||0)-(rows[a].f||0)||(rows[b].p||0)-(rows[a].p||0)});
+  document.getElementById('t-cat').innerHTML='<thead><tr><th>Статья</th><th class="r">План</th><th class="r">Факт</th><th class="r">Разница</th><th class="r">Исполнение</th></tr></thead><tbody>'
+   +list.map(function(c){var z=rows[c],d=z.f-z.p,pc=z.p?Math.round(z.f/z.p*100):null;
+     return '<tr><td>'+esc(c)+'</td><td class="r mut">'+(z.p?fmt(z.p):'—')+'</td><td class="r">'+(z.f?fmt(z.f):'—')+'</td>'
+      +'<td class="r '+(d>0?'neg':'pos')+'">'+(z.p||z.f?fmt(d):'—')+'</td>'
+      +'<td class="r '+(pc===null?'mut':(pc>110?'neg':'pos'))+'">'+(pc===null?'—':pc+'%')+'</td></tr>';
+   }).join('')
+   +'</tbody><tfoot><tr><td>Итого</td><td class="r">'+fmt(tp)+'</td><td class="r">'+fmt(tf)+'</td><td class="r '+(diff>0?'neg':'pos')+'">'+fmt(diff)+'</td><td class="r">'+(tp?Math.round(tf/tp*100)+'%':'—')+'</td></tr></tfoot>';
+
+  /* дни */
+  var html='<thead><tr><th>День</th><th class="r">План</th><th class="r">Факт</th><th class="r">Поступления</th><th class="r">Остаток на конец дня</th></tr></thead><tbody>',cw=null;
+  days.forEach(function(o){
+    if(o.wk!==cw){cw=o.wk;html+='<tr class="wk"><td colspan="5">Неделя '+cw+'</td></tr>'}
+    var pl=Object.keys(o.plan).reduce(function(s,c){return s+o.plan[c]},0);
+    var fd=FACT[o.i]||{}, fa=Object.keys(fd).reduce(function(s,c){return s+fd[c]},0);
+    var ind=INC[o.i]||{}, inc=Object.keys(ind).reduce(function(s,c){return s+ind[c]},0);
+    var bal=o.i<=CUM.max?CUM.m[o.i]:null;
+    html+='<tr'+(o.k===TODAY?' class="tod"':'')+'><td>'+P(o.d.getDate())+'.'+P(mo+1)
+      +' <span class="mut">'+['вс','пн','вт','ср','чт','пт','сб'][o.d.getDay()]+(HOL[o.k]?' · праздник':'')+'</span></td>'
+      +'<td class="r mut">'+(pl?fmt(pl):'—')+'</td>'
+      +'<td class="r">'+(fa?fmt(fa):'—')+'</td>'
+      +'<td class="r pos">'+(inc?fmt(inc):'—')+'</td>'
+      +'<td class="r '+(bal===null?'mut':(bal<0?'neg':''))+'">'+(bal===null?'—':fmt(bal))+'</td></tr>';
+  });
+  document.getElementById('t-day').innerHTML=html+'</tbody>';
+
+  /* поступления по покупателям */
+  var cus={};
+  days.forEach(function(o){var ind=INC[o.i]||{};Object.keys(ind).forEach(function(k){cus[k]=(cus[k]||0)+ind[k]})});
+  var ck=Object.keys(cus).sort(function(a,b){return cus[b]-cus[a]});
+  document.getElementById('t-in').innerHTML='<thead><tr><th>Код</th><th>Покупатель</th><th class="r">Поступило</th><th class="r">Доля</th></tr></thead><tbody>'
+   +(ck.length?ck.map(function(k){return '<tr><td class="mut">'+esc(k)+'</td><td>'+esc(D.names[k]||k)+'</td><td class="r">'+fmt(cus[k])+'</td>'
+      +'<td class="r mut">'+(tin?(cus[k]/tin*100).toFixed(1).replace('.',',')+'%':'—')+'</td></tr>'}).join('')
+     :'<tr><td colspan="4" class="mut">За этот месяц поступлений ещё нет.</td></tr>')
+   +'</tbody>'+(ck.length?'<tfoot><tr><td colspan="2">Итого</td><td class="r">'+fmt(tin)+'</td><td class="r">100%</td></tr></tfoot>':'');
+}
+
+document.getElementById('upd').textContent='обновлено '+D.updated+' · данные на '+D.asof;
+document.getElementById('ftr').innerHTML=esc(D.src)+'<br>'+esc(D.note)
+ +'<br>Детализация по получателям и дням — во вкладке <a href="'+D.board+'" target="_blank" rel="noopener">«ДДС план-факт» модуля «Аналитика»</a>.';
+chips();draw();
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
