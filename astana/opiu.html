@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ОПиУ Астаны</title>
+<meta name="claude:search" content="Отчёт о прибылях и убытках Фуд Завода в Астане: выручка, себестоимость сырья, фонд оплаты труда, расходы и итоговая прибыль за месяц, с долей каждой статьи в выручке и сравнением с прошлым месяцем. Сейчас это каркас без цифр, источники айко и 1С ещё не подключены. Часть внутреннего финансового отчётного сайта компании.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <h1>Фуд Завод Астана</h1><span class="city">внутренний отчёт</span>
+    <span class="right" id="stamp"></span>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+  <h2>Прибыли и убытки</h2>
+  <p class="lead">Заработали или потеряли за месяц: выручка, себестоимость, расходы и что осталось.</p>
+
+  <div class="banner" id="banner">
+    <div>
+      <b>Источник ещё не подключён.</b>
+      <p>Нужны оба источника: айко Астаны для выручки и себестоимости, 1С для расходов. Структура отчёта ниже — готовая: когда выгрузка пойдёт, цифры встанут в эти же строки, ничего переделывать не придётся.</p>
+    </div>
+  </div>
+
+  <div id="report"></div>
+  <p class="note">Себестоимость считается по списаниям сырья, а не по закупу: закуп на склад прибыль ещё не трогает.</p>
+  <p class="check" id="check"></p>
+
+  <footer>Фуд Завод Астана · отчёт собирается автоматически, правки руками не нужны · <a href="nastroika.html">как подключить данные</a></footer>
+</main>
+
+<script src="app.js"></script>
+<script src="data/opiu_data.js"></script>
+<script>
+FZA.init({"href": "opiu.html", "columns": ["Статья", "Месяц, ₸", "Доля в выручке, %", "Прошлый месяц, ₸"], "rows": ["Выручка", {"section": "Себестоимость"}, "Сырьё и упаковка", {"name": "Валовая прибыль", "total": true}, {"section": "Расходы"}, "Фонд оплаты труда", "Аренда и коммунальные", "Логистика и доставка", "Маркетинг", "Административные расходы", {"name": "Итого расходы", "total": true}, {"name": "Прибыль до налогов", "total": true}]}, FZA.data.opiu);
+</script>
+</body>
+</html>

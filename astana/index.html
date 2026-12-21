@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фуд Завод Астана</title>
+<meta name="claude:search" content="Внутренний отчётный сайт Фуд Завода в Астане: главная страница со статусом источников данных и ссылками на четыре отчёта — продажи, движение денег, долги и прибыли с убытками. Сейчас это каркас: источники айко и 1С по Астане ещё не подключены, поэтому цифр нет. Похож на финансовую панель управления для руководителя.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <h1>Фуд Завод Астана</h1><span class="city">внутренний отчёт</span>
+    <span class="right" id="stamp"></span>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+  <h2>Отчёты</h2>
+  <p class="lead">Четыре отчёта по астанинскому юрлицу. Открываются без установки чего-либо, обновляются сами, как только подключены источники.</p>
+
+  <div class="grid">
+    <a class="tile" href="prodazhi.html"><div class="t">Продажи</div><div class="d">Выручка по покупателям и каналам, динамика к прошлому месяцу.</div><span class="pill wait">ждёт айко</span></a>
+    <a class="tile" href="dds.html"><div class="t">ДДС</div><div class="d">Остатки на счетах, поступления и выплаты по статьям.</div><span class="pill wait">ждёт 1С</span></a>
+    <a class="tile" href="dz-kz.html"><div class="t">ДЗ и КЗ</div><div class="d">Кто должен нам и кому должны мы, с просрочкой.</div><span class="pill wait">ждёт 1С</span></a>
+    <a class="tile" href="opiu.html"><div class="t">ОПиУ</div><div class="d">Выручка, себестоимость, расходы и прибыль за месяц.</div><span class="pill wait">ждёт оба источника</span></a>
+  </div>
+
+  <h2>Источники данных</h2>
+  <p class="lead">Сайт ничего не считает сам: он показывает то, что выгружают сборщики. Пока ни один не подключён.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Источник</th><th style="text-align:left">Что даёт</th><th>Состояние</th></tr></thead>
+    <tbody id="src"></tbody>
+  </table></div>
+  <p class="note">Как только источник подключён, дата выгрузки появляется в правом верхнем углу каждой страницы. Если выгрузка встала, дата перестаёт меняться — это видно сразу, и отчёт честно говорит, что данные старые.</p>
+
+  <h2>Что дальше</h2>
+  <ol>
+    <li><b>Дать доступ к айко Астаны</b> — адрес сервера и учётную запись с правом читать отчёты. Логин и пароль кладём сразу в секреты, не в переписку.</li>
+    <li><b>Дать доступ к 1С по астанинскому юрлицу</b> — банк, касса, расчёты с контрагентами.</li>
+    <li><b>Выбрать, кто заходит на сайт</b> — общий пароль на всех или вход по рабочей почте.</li>
+    <li><b>Запустить автосбор</b> — выгрузка раз в сутки ночью, страницы обновляются сами.</li>
+  </ol>
+  <p class="note">Пока источников нет, страницы остаются такими: со всей структурой, но с прочерками вместо сумм. Это сделано нарочно — чтобы заранее договориться, какие строки нужны, и не переделывать отчёт после подключения.</p>
+
+  <footer>Фуд Завод Астана · сделано по образцу Пульса по Алматы · <a href="nastroika.html">как подключить данные</a></footer>
+</main>
+
+<script src="app.js"></script>
+<script>
+FZA.nav('index.html');
+FZA.stamp(null);
+document.getElementById('src').innerHTML = FZA.SOURCES.map(function(s){
+  var st = s.updated ? '<span class="pill live">данные на '+s.updated+'</span>' : '<span class="pill wait">не подключён</span>';
+  return '<tr><td>'+s.name+'</td><td style="text-align:left;white-space:normal">'+s.what+'</td><td>'+st+'</td></tr>';
+}).join('');
+</script>
+</body>
+</html>

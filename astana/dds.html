@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ДДС Астаны</title>
+<meta name="claude:search" content="Отчёт о движении денежных средств Фуд Завода в Астане: остатки на счетах на начало и конец периода, поступления от покупателей и выплаты по статьям расходов, план против факта. Сейчас это каркас без цифр: источники 1С и айко ещё не подключены. Часть внутреннего финансового отчётного сайта компании.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <h1>Фуд Завод Астана</h1><span class="city">внутренний отчёт</span>
+    <span class="right" id="stamp"></span>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+  <h2>Деньги и платежи</h2>
+  <p class="lead">Сколько денег пришло и ушло, по статьям, и что осталось на счетах.</p>
+
+  <div class="banner" id="banner">
+    <div>
+      <b>Источник ещё не подключён.</b>
+      <p>Нужен доступ к 1С по астанинскому юрлицу: банк и касса. Структура отчёта ниже — готовая: когда выгрузка пойдёт, цифры встанут в эти же строки, ничего переделывать не придётся.</p>
+    </div>
+  </div>
+
+  <div id="report"></div>
+  <p class="note">Переводы между своими счетами в статьи не попадают и в итогах не участвуют — иначе обороты задваиваются.</p>
+  <p class="check" id="check"></p>
+
+  <footer>Фуд Завод Астана · отчёт собирается автоматически, правки руками не нужны · <a href="nastroika.html">как подключить данные</a></footer>
+</main>
+
+<script src="app.js"></script>
+<script src="data/dds_data.js"></script>
+<script>
+FZA.init({"href": "dds.html", "columns": ["Статья", "План, ₸", "Факт, ₸", "Отклонение, ₸"], "rows": [{"section": "Деньги"}, "Остаток на начало", "Остаток на конец", {"section": "Поступления"}, "Выручка от покупателей", "Прочие поступления", {"name": "Итого поступлений", "total": true}, {"section": "Выплаты"}, "Закуп сырья и упаковки", "Оплата труда", "Налоги и платежи в бюджет", "Аренда и коммунальные", "Логистика и доставка", "Ремонт и обслуживание", "Административные расходы", {"name": "Итого выплат", "total": true}, {"name": "Чистый поток", "total": true}]}, FZA.data.dds);
+</script>
+</body>
+</html>

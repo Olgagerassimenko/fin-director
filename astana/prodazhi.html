@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Продажи Астаны</title>
+<meta name="claude:search" content="Отчёт о продажах производства и точек Фуд Завода в Астане: выручка по покупателям и каналам продаж за месяц, сравнение с прошлым месяцем и динамика в процентах. Сейчас это каркас: источник данных айко ещё не подключён, поэтому все суммы показаны прочерками. Часть внутреннего отчётного сайта компании, похожего на панель управления финансами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <h1>Фуд Завод Астана</h1><span class="city">внутренний отчёт</span>
+    <span class="right" id="stamp"></span>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+  <h2>Продажи</h2>
+  <p class="lead">Сколько продали за месяц: по покупателям и по каналам, рядом — прошлый месяц и динамика.</p>
+
+  <div class="banner" id="banner">
+    <div>
+      <b>Источник ещё не подключён.</b>
+      <p>Нужен адрес сервера айко Астаны и доступ к нему. Структура отчёта ниже — готовая: когда выгрузка пойдёт, цифры встанут в эти же строки, ничего переделывать не придётся.</p>
+    </div>
+  </div>
+
+  <div id="report"></div>
+  <p class="note">Выручка считается по отгрузкам, а не по оплатам. Оплаты смотрите в ДДС, долги — в ДЗ и КЗ.</p>
+  <p class="check" id="check"></p>
+
+  <footer>Фуд Завод Астана · отчёт собирается автоматически, правки руками не нужны · <a href="nastroika.html">как подключить данные</a></footer>
+</main>
+
+<script src="app.js"></script>
+<script src="data/prodazhi_data.js"></script>
+<script>
+FZA.init({"href": "prodazhi.html", "columns": ["Покупатель или канал", "Месяц, ₸", "Прошлый месяц, ₸", "Динамика, %"], "rows": [{"section": "Покупатели"}, "3-Базилик 3 (Астана)", "Яндекс Лавка, точки Астаны", "Прочие покупатели", {"name": "Итого покупатели", "total": true}, {"section": "Каналы продаж"}, "Зал", "Вынос и доставка", "Агрегаторы", {"name": "Итого выручка", "total": true}]}, FZA.data.prodazhi);
+</script>
+</body>
+</html>
