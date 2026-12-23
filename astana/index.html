@@ -97,25 +97,23 @@ input{border-radius:10px;min-width:220px}select{border-radius:10px}
 #pfn li{margin:6px 0;color:#a3b1c6}#pfn b{color:#e2e8f0}
 </style>
 <section class="band" id="pf"><div class="w">
-<h2>ДДС план-факт · декабрь 2026 — декабрь 2027</h2>
-<p class="mut">Выручки нет, поэтому главная строка — сколько учредителям нужно внести, чтобы закрыть выплаты. Платежи ФРП стоят точно по графикам. Нажмите на неделю, чтобы раскрыть дни; наведите на сумму — видно, кому и за что.</p>
-<div class="kp" id="pfk" style="margin-top:12px"></div>
-<div class="chips" id="pfm"></div>
-<div class="chips"><button id="pfe" type="button">Править план</button><button id="pfu" type="button">Сбросить мои правки</button><button id="pfc" type="button">Копировать для Excel</button></div>
-<p class="mut" style="font-size:13px" id="pfl"></p>
-<div class="scroll tbl"><table id="pft"></table></div>
-<p class="mut" style="font-size:13px" id="pfx"></p>
-<h3 style="margin-top:22px">Что учтено по Астане</h3>
-<ul id="pfn">
-<li><b>Поступлений от покупателей нет.</b> План поступлений — расчёт «нужно внести»: выплаты минус деньги на счетах (на 01.12 — 178 015 ₸). Факт — взносы учредителей и займы.</li>
-<li><b>ФРП по графикам:</b> 84-ДЗ и лизинг 1031/ФЛ — 23 числа, 104-ДЗ с ДС №3 — последний день месяца. Выходной или праздник — платёж в предыдущий рабочий день, «надёжнее — в пятницу».</li>
-<li><b>КПН с вознаграждения ФРП</b> входит в платёж, но уходит в бюджет — справочная строка. В декабре 2 669 508 ₸: за декабрь и за ноябрь, который не удержали.</li>
-<li><b>Генподряд Innovations &amp; Technologies не в плане:</b> графика авансов нет, в ноябре ушло 39,1 млн ₸. Внесите через «Править план».</li>
-<li><b>Зарплата</b> — по ведомости на руки 571 375 ₸ и вне ведомости 4 000 000 ₸ наличными, 10 числа; налоги с ФОТ 229 406 ₸ — 25 числа.</li>
-<li><b>Оценки</b> (в подсказке «оценка»): электроэнергия, наличные на стройку, налог на имущество 2027 по четверти от 2026, страховка и оценщик по прошлому году.</li>
-<li><b>Эскроу Фридом 227 193 760 ₸</b> в деньги не входит — им нельзя платить.</li>
-<li><b>Факт выплат</b> — по 30.11.2026 по выпискам и кассе, без операций группы на 327 млн и переводов между своими счетами. Декабрь — после выписок за декабрь; взносы декабря — по листу «Инвестиции» до 21.12.</li>
-</ul>
+<div class="pf">
+<div class="hd2"><div><div class="logo2">ДДС план-факт</div><div class="cs" id="pfsub">загрузка…</div></div></div>
+<div class="mb" id="pfm"></div>
+<div class="row3"><span class="lbl">Вид</span><span class="seg" id="pfvw"><button data-v="d">По дням</button><button data-v="w">По неделям</button><button data-v="m">По месяцам</button></span>
+<button class="mo eb" id="pfe">✎ Править план</button><button class="mo eb" id="pfxl" title="Скачать таблицу в Excel">⬇ Excel</button><button class="mo" id="pfreset" style="display:none">Сбросить мои правки</button><span class="cs" id="pfedn" style="margin:0"></span></div>
+<div class="ebar" id="pfebar" style="display:none"><b>Режим правки плана.</b> Нажмите на любую сумму в колонке «план» по статье — день, неделю, месяц или «Итого», введите новую сумму и нажмите Enter (Esc — отмена). Неделя и месяц раскладываются по дням пропорционально текущему плану; если плана не было — вся сумма встаёт на первый рабочий день. В текущем месяце прошедшие дни не меняются. «Нужно внести» пересчитывается сразу. Правки сохраняются только в этом браузере; синие ячейки — изменённые.</div>
+<div class="card">
+<div class="ct" id="pfvt"></div><div class="cs" id="pfvs"></div>
+<div class="row3" id="pfoc" style="margin:4px 0 8px"></div><div class="tw"><table class="mx" id="pfmx"></table></div>
+<div class="cs" style="margin-top:8px" id="pfmn"></div>
+</div>
+<div class="card"><div class="ct" id="pfpt">Кому платим</div><div class="cs">Получатели по статьям за неделю: факт — по выпискам и кассе, где его ещё нет — план по графикам и реестру.</div>
+<div class="row3" id="pfpw"></div><div id="pfpl" class="g2"></div></div>
+<div class="chk" id="pfchk"></div>
+<details class="how"><summary>Как считается</summary>
+<p><b>Поступлений от покупателей нет.</b> План поступлений — расчёт «нужно внести»: выплаты минус деньги на счетах (на 01.12 — 178 015 ₸). Факт — взносы учредителей и займы.</p><p><b>ФРП по графикам:</b> 84-ДЗ и лизинг 1031/ФЛ — 23 числа, 104-ДЗ с ДС №3 — последний день месяца. Выходной или праздник — платёж в предыдущий рабочий день, «надёжнее — в пятницу».</p><p><b>КПН с вознаграждения ФРП</b> входит в платёж, но уходит в бюджет — справочная строка. В декабре 2 669 508 ₸: за декабрь и за ноябрь, который не удержали.</p><p><b>Генподряд Innovations &amp; Technologies не в плане:</b> графика авансов нет, в ноябре ушло 39,1 млн ₸. Внесите через «Править план».</p><p><b>Зарплата</b> — по ведомости на руки 571 375 ₸ и вне ведомости 4 000 000 ₸ наличными, 10 числа; налоги с ФОТ 229 406 ₸ — 25 числа.</p><p><b>Оценки</b> (в подсказке «оценка»): электроэнергия, наличные на стройку, налог на имущество 2027 по четверти от 2026, страховка и оценщик по прошлому году.</p><p><b>Эскроу Фридом 227 193 760 ₸</b> в деньги не входит — им нельзя платить.</p><p><b>Факт выплат</b> — по 30.11.2026 по выпискам и кассе, без операций группы на 327 млн и переводов между своими счетами. Декабрь — после выписок за декабрь; взносы декабря — по листу «Инвестиции» до 21.12.</p></details>
+</div>
 </div></section>
 
 <section class="band" id="opiu"><div class="w">
@@ -283,96 +281,282 @@ addEventListener('claude:export',ev=>ev.detail.setRows('#kt',out.map(x=>({'Да�
 }
 </script>
 <script src="pf_data.js"></script>
+<style>
+.pf{--ac:#1f3864;background:#fff;color:#000;font-family:Arial,'Segoe UI',Roboto,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;padding:18px 22px 26px;border:1px solid #bfbfbf;transition:opacity .2s}
+.pf.ld{opacity:.55}
+.pf .hd2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+.pf .logo2{font-size:20px;font-weight:700;color:#000}.pf .cs{font-size:13px;color:#333;margin:3px 0 10px;line-height:1.45}
+.pf .mb{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.pf .row3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}.pf .lbl{font-size:12px;font-weight:700;color:#333;min-width:60px}
+.pf .yr{font-size:12px;font-weight:700;color:#000;margin:0 4px 0 10px}.pf .yr:first-child{margin-left:0}
+.pf .mo{padding:5px 11px;border:1px solid #a6a6a6;border-radius:3px;background:#fff;font-size:13px;font-weight:400;color:#000;cursor:pointer;font-family:inherit}
+.pf .mo:hover{background:#f2f2f2}.pf .mo.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}.pf .mo.fu{color:#595959}.pf .mo.cu{font-weight:700}.pf .mo.we{color:#7f7f7f}
+.pf .mo.dd{text-align:left}.pf .mo.dd b{display:block;font-size:13px}.pf .mo.dd small{display:block;font-size:12px}
+.pf .seg{display:inline-flex;border:1px solid #a6a6a6;border-radius:3px;overflow:hidden}.pf .seg button{background:#fff;border:0;border-right:1px solid #a6a6a6;color:#000;font:inherit;font-size:13px;padding:5px 12px;cursor:pointer}.pf .seg button:last-child{border-right:0}.pf .seg button.on{background:var(--ac);color:#fff;font-weight:700}
+.pf .card{margin-top:16px}.pf .ct{font-size:15px;font-weight:700;color:#000;margin-bottom:2px}
+.pf .tw{overflow-x:auto;border:1px solid #808080}
+.pf .mx{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;width:100%}
+.pf .mx th,.pf .mx td{padding:5px 8px;text-align:right;white-space:nowrap;border:1px solid #bfbfbf;color:#000}
+.pf .mx th{background:#d9e1f2;font-weight:700;font-size:13px;vertical-align:middle;text-align:center}.pf .mx th small{display:block;font-weight:400;font-size:12px;color:#000}
+.pf .mx th.sp,.pf .mx th.sf{background:#eef2f9;font-weight:400;font-size:12px}
+.pf .mx thead tr:first-child th:first-child,.pf .mx tbody td:first-child{text-align:left;position:sticky;left:0;z-index:2;background:#fff;min-width:250px;border-right:2px solid #808080}
+.pf .mx thead tr:first-child th:first-child{background:#d9e1f2}
+.pf .mx td.vp{color:#000;font-weight:400}.pf .mx td.vf{color:#000;font-weight:700}.pf .mx td.vf.hot{color:#c00000}
+.pf .mx td.up{color:#c00000}.pf .mx td.dn{color:#000}.pf .mx td.mu{color:#404040;text-align:left;white-space:normal}
+.pf .mx td.cc{text-align:center}.pf .mx .nf{color:#a6a6a6;font-weight:400}
+.pf .mx .p{background:#fafafa}.pf .mx .we{background:#f2f2f2}.pf .mx th.td,.pf .mx td.td{background:#fff2cc}
+.pf .mx .wkc{background:#e2efda;font-weight:700}.pf .mx th.wkc{background:#c6e0b4}
+.pf .mx th.tot,.pf .mx td.tot{background:#ededed;font-weight:700;border-left:2px solid #808080}
+.pf .mx tr.big td{font-weight:700}.pf .mx tr.cu td{border-bottom:2px solid #808080}
+.pf .mx tr.grp td{background:#f2f2f2;font-weight:700;font-size:12.5px}
+.pf .mx tr.it td:first-child{cursor:pointer}.pf .mx tbody tr:hover td{background:#fffbe6}
+.pf .mx tr.tt td{font-weight:700;border-top:2px solid #000;background:#ededed}
+.pf .mx td.tip{text-align:left;white-space:normal;background:#fffbe6;font-size:13px;padding:8px 10px;position:static}
+.pf .mx th.clk{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.pf .mx th.clk:hover{background:#b4c6e7}
+.pf .mx.sm{width:auto;min-width:760px}.pf .mx.sm tbody td:first-child{min-width:280px}
+.pf .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.pf .g2{grid-template-columns:1fr}}
+.pf .pg{border:1px solid #808080}.pf .pgh{display:flex;justify-content:space-between;font-weight:700;font-size:13.5px;background:#d9e1f2;padding:5px 8px;border-bottom:1px solid #808080}
+.pf .ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:4px 8px;border-bottom:1px solid #d9d9d9;font-size:13.5px}
+.pf .ln .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf .ln .sb{font-size:12px;color:#404040;white-space:nowrap}.pf .ln b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf div.tot{display:flex;justify-content:space-between;padding:6px 8px;font-weight:700;border-top:2px solid #000}
+.pf .empty{padding:10px;color:#595959;font-size:13px}
+.pf .chk{margin-top:14px;font-size:12.5px;color:#333;border-top:1px solid #bfbfbf;padding-top:6px}
+.pf .how{margin-top:8px;font-size:13px;color:#333;line-height:1.5}.pf .how summary{cursor:pointer;font-weight:700;color:var(--ac)}
+.pf .mo.wn{min-width:64px;text-align:center;padding:3px 10px}.pf .mo.wn b{display:block;font-size:15px}.pf .mo.wn small{display:block;font-size:11px;font-weight:400}
+.pf .mx td.ed{cursor:text;background:#f5f9ff;outline:1px dashed #9db3d6;outline-offset:-2px}.pf .mx td.ed:hover{background:#e8f0fb}.pf .mx td.chg{background:#ddebf7!important;color:#1f3864;font-weight:700}
+.pf input.ei{width:110px;text-align:right;font:inherit;font-size:13.5px;border:1px solid #1f3864;padding:2px 4px}
+.pf .ebar{margin:8px 0;padding:8px 10px;border:1px solid #9db3d6;background:#f5f9ff;font-size:13px;line-height:1.5}.pf .mo.eb{margin-left:14px;font-weight:700}
+.pf textarea{border:1px solid #a6a6a6}
+@media(max-width:700px){.pf{padding:12px}.pf .mx thead tr:first-child th:first-child,.pf .mx tbody td:first-child{min-width:150px;white-space:normal}}
+.pf .mx td.nt{background:#fff2cc!important;position:relative;font-weight:700}.pf .mx td.nt::after{content:'💬';font-size:9px;position:absolute;top:0;right:1px}
+
+
+.pf .mx th{text-transform:none;letter-spacing:0;color:#000}.pf .mx td,.pf .mx th{border:1px solid #bfbfbf!important}
+.pf .mx tbody td:first-child,.pf .mx thead tr:first-child th:first-child{border-right:2px solid #808080!important}
+.pf .mx td.tot,.pf .mx th.tot{border-left:2px solid #808080!important}.pf .mx tr.tt td{border-top:2px solid #000!important}.pf .mx tr.cu td{border-bottom:2px solid #808080!important}
+.pf .mx tr.memo td{color:#595959;font-style:italic}.pf .mx tr.dv td{color:#000}.pf .mx tr.dv td.up{color:#c00000}
+.pf .mx tr.big td.vp,.pf .mx tr.tt td.vp{font-weight:700}
+.pf .mx tbody tr:hover td{background:#fffbe6}.pf button{box-shadow:none;text-transform:none;letter-spacing:0}
+#pf>.w{max-width:1680px;background:none!important;border:0!important;box-shadow:none!important;padding:0 20px!important}
+#pf .pf h2,#pf .pf h3{all:unset}
+</style>
 <script>
+var XL=(function(){
+ var CT=null;function crc(b){if(!CT){CT=[];for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[i]=c>>>0}}var x=0xFFFFFFFF;for(var j=0;j<b.length;j++)x=CT[(x^b[j])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0}
+ function u8(s){return new TextEncoder().encode(s)}
+ function zip(files){var parts=[],cen=[],off=0;function h16(a,v){a.push(v&255,(v>>>8)&255)}function h32(a,v){a.push(v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255)}
+  files.forEach(function(f){var nm=u8(f[0]),d=u8(f[1]),c=crc(d),h=[];h32(h,0x04034b50);h16(h,20);h16(h,0x0800);h16(h,0);h16(h,0);h16(h,0x21);h32(h,c);h32(h,d.length);h32(h,d.length);h16(h,nm.length);h16(h,0);
+   parts.push(new Uint8Array(h),nm,d);var e=[];h32(e,0x02014b50);h16(e,20);h16(e,20);h16(e,0x0800);h16(e,0);h16(e,0);h16(e,0x21);h32(e,c);h32(e,d.length);h32(e,d.length);h16(e,nm.length);h16(e,0);h16(e,0);h16(e,0);h16(e,0);h32(e,0);h32(e,off);
+   cen.push(new Uint8Array(e),nm);off+=h.length+nm.length+d.length});
+  var cs=cen.reduce(function(a,x){return a+x.length},0),z=[];h32(z,0x06054b50);h16(z,0);h16(z,0);h16(z,files.length);h16(z,files.length);h32(z,cs);h32(z,off);h16(z,0);
+  return new Blob(parts.concat(cen,[new Uint8Array(z)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+ function x(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')}
+ function col(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+ /* стили: строка h/g/t/d/r × значение s/n/p */
+ var ST={'title':1,'sub':2,'h':3,'ds':4,'dn':5,'dp':6,'gs':7,'gn':8,'gp':13,'ts':9,'tn':10,'tp':11,'rn':12,'rs':4,'rp':6};
+ var STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0;[Red]\\-#,##0;&quot;–&quot;"/><numFmt numFmtId="165" formatCode="0%"/></numFmts>'+
+ '<fonts count="6"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="14"/><name val="Arial"/></font><font><i/><sz val="9"/><color rgb="FF595959"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFC00000"/><name val="Arial"/></font></fonts>'+
+ '<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/></patternFill></fill></fills>'+
+ '<borders count="2"><border/><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom></border></borders>'+
+ '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="14">'+
+ '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>'+
+ '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1"/>'+
+ '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>'+
+ '<xf numFmtId="0" fontId="3" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+ '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+
+ '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"/>'+
+ '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"/>'+
+ '<xf numFmtId="0" fontId="4" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+ '<xf numFmtId="164" fontId="4" fillId="3" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+ '<xf numFmtId="0" fontId="4" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+ '<xf numFmtId="164" fontId="4" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+ '<xf numFmtId="165" fontId="4" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+ '<xf numFmtId="164" fontId="5" fillId="0" borderId="1" applyNumberFormat="1" applyFont="1" applyBorder="1"/>'+
+ '<xf numFmtId="165" fontId="4" fillId="3" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+ '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ /* sheet = {name, title, sub, rows:[[{v, k:'s'|'n'|'p', r:'h'|'g'|'t'|'d'|'r', cs, rs, c}]], hdr: число строк шапки, w:[ширины]} */
+ function sheetXml(sh){var out=[],mer=[],ri=0,ncol=0;
+  function row(cells){ri++;out.push('<row r="'+ri+'">'+cells.join('')+'</row>')}
+  row(['<c r="A'+(ri+1)+'" t="inlineStr" s="1"><is><t>'+x(sh.title)+'</t></is></c>']);
+  if(sh.sub)row(['<c r="A'+(ri+1)+'" t="inlineStr" s="2"><is><t>'+x(sh.sub)+'</t></is></c>']);
+  ri++;var top=ri+1;
+  sh.rows.forEach(function(r){var cs=[],R=ri+1;r.forEach(function(c){var ref=col(c.c)+R,st=c.r==='h'?3:ST[c.r+(c.k||'s')]||4;
+    if(c.k==='n'||c.k==='p')cs.push('<c r="'+ref+'" s="'+st+'"><v>'+c.v+'</v></c>');else cs.push('<c r="'+ref+'" t="inlineStr" s="'+st+'"><is><t xml:space="preserve">'+x(c.v)+'</t></is></c>');
+    if((c.cs||1)>1||(c.rs||1)>1)mer.push(ref+':'+col(c.c+(c.cs||1)-1)+(R+(c.rs||1)-1));
+    for(var j=1;j<(c.cs||1);j++)cs.push('<c r="'+col(c.c+j)+R+'" s="'+st+'"/>');
+    ncol=Math.max(ncol,c.c+(c.cs||1))});row(cs)});
+  var cols='<cols><col min="1" max="1" width="'+(sh.w0||42)+'" customWidth="1"/>'+(ncol>1?'<col min="2" max="'+ncol+'" width="'+(sh.wn||14)+'" customWidth="1"/>':'')+'</cols>';
+  var fr=sh.hdr?'<sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="'+(top-1+sh.hdr)+'" topLeftCell="B'+(top+sh.hdr)+'" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>':'<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+fr+cols+'<sheetData>'+out.join('')+'</sheetData>'+(mer.length?'<mergeCells count="'+mer.length+'">'+mer.map(function(m){return '<mergeCell ref="'+m+'"/>'}).join('')+'</mergeCells>':'')+
+  '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'}
+ function build(sheets){var f=[];
+  f.push(['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map(function(s,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}).join('')+'</Types>']);
+  f.push(['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+  f.push(['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map(function(s,i){return '<sheet name="'+x(s.name.replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'}).join('')+'</sheets></workbook>']);
+  f.push(['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map(function(s,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'}).join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>']);
+  f.push(['xl/styles.xml',STY]);
+  sheets.forEach(function(s,i){f.push(['xl/worksheets/sheet'+(i+1)+'.xml',sheetXml(s)])});
+  return zip(f)}
+ /* HTML-таблица → строки листа (с учётом colspan/rowspan, типов строк и чисел) */
+ function fromTable(tb){var rows=[],occ={};
+  [].slice.call(tb.rows).forEach(function(tr,ri){var r=[],ci=0,inH=tr.parentNode.tagName==='THEAD',cls=tr.className||'';
+   var rt=inH?'h':/\bgrp\b/.test(cls)?'g':/\b(tt|big)\b/.test(cls)?'t':'d';
+   [].slice.call(tr.cells).forEach(function(td){while(occ[ri+':'+ci])ci++;var cs=td.colSpan||1,rs=td.rowSpan||1;
+    for(var a=0;a<rs;a++)for(var b=0;b<cs;b++)occ[(ri+a)+':'+(ci+b)]=1;
+    var t=(td.innerText||'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim(),u=t.replace(/−/g,'-').replace(/[ \u202f]/g,''),c={c:ci,cs:cs,rs:rs,r:rt};
+    if(!inH&&/^[-+]?\d+$/.test(u)){c.k='n';c.v=+u;if(rt==='d'&&/\bhot\b/.test(td.className))c.r='r'}
+    else if(!inH&&/^[-+]?\d+%$/.test(u)){c.k='p';c.v=(+u.slice(0,-1))/100}
+    else if(!inH&&(t==='·'||t==='—')){c.k='s';c.v=t==='·'?'':t}
+    else{c.k='s';c.v=t}
+    r.push(c);ci+=cs});rows.push(r)});
+  return rows}
+ function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+ return {build:build,fromTable:fromTable,save:save}})();
+
 {
 const D=window.FZA&&FZA.DDS;const $=i=>document.getElementById(i);
 if(D){
-const fmt=v=>{const n=Math.round(+v||0);return (n<0?'\u2212':'')+String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
-const num=v=>v?fmt(v):'';
+const num=v=>String(Math.abs(Math.round(+v||0))).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const th=v=>{v=Math.round(+v||0);return v===0?'·':(v<0?'−':'')+num(v)};
+const fmt=v=>{v=Math.round(+v||0);return (v<0?'−':'')+num(v)};
+const pc=v=>isFinite(v)?Math.round(v*100)+'%':'—';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=[{g:'in',id:'in_own',n:'Взносы учредителей'},{g:'in',id:'in_loan',n:'Займы'},{g:'in',id:'in_other',n:'Прочие поступления'},
-{g:'op',id:'zp',n:'Зарплата по ведомости'},{g:'op',id:'zpcash',n:'Зарплата вне ведомости'},{g:'op',id:'taxfot',n:'Налоги и взносы с зарплаты'},{g:'op',id:'taxother',n:'Налог на имущество, КПН и прочие налоги'},{g:'op',id:'ohrana',n:'Охрана'},{g:'op',id:'komm',n:'Коммунальные: свет, вода, тепло, мусор'},{g:'op',id:'uslugi',n:'Услуги и офис'},{g:'op',id:'cashbuild',n:'Наличные расходы по стройке'},{g:'op',id:'bank',n:'Банковские комиссии'},{g:'op',id:'strah',n:'Страхование и оценка'},
+const CATS=[{g:'in',id:'in_own',n:'Взносы учредителей'},{g:'in',id:'in_loan',n:'Займы полученные'},{g:'in',id:'in_other',n:'Прочие поступления'},
+{g:'op',id:'zp',n:'Заработная плата по ведомости'},{g:'op',id:'zpcash',n:'Заработная плата вне ведомости'},{g:'op',id:'taxfot',n:'Налоги ФОТ'},{g:'op',id:'taxother',n:'Налог на имущество, КПН и прочие налоги'},{g:'op',id:'ohrana',n:'Охрана'},{g:'op',id:'komm',n:'Коммунальные расходы'},{g:'op',id:'uslugi',n:'Услуги и офис'},{g:'op',id:'cashbuild',n:'Наличные расходы по стройке'},{g:'op',id:'bank',n:'Банковские комиссии'},{g:'op',id:'strah',n:'Страхование и оценка'},
 {g:'inv',id:'gp',n:'Генподряд Innovations & Technologies'},{g:'inv',id:'ftk',n:'Финансово-технический контроль'},{g:'inv',id:'nadzor',n:'Технический надзор'},{g:'inv',id:'proekt',n:'Проект и экспертиза'},
 {g:'fin',id:'frp84',n:'ФРП, заём 84-ДЗ'},{g:'fin',id:'frp104',n:'ФРП, заём 104-ДЗ и ДС №3'},{g:'fin',id:'frplease',n:'ФРП, лизинг 1031/ФЛ'},{g:'fin',id:'frpother',n:'ФРП: комиссии и пени'},{g:'fin',id:'loanret',n:'Возврат займов'}];
-const GN={op:'Операционные выплаты',inv:'Стройка',fin:'Кредиты и займы'};
-const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-const MONTHS=['2026-12'].concat([1,2,3,4,5,6,7,8,9,10,11,12].map(m=>'2027-'+String(m).padStart(2,'0')));
-const KEY='fza-astana-pf-edits-v1';let edits={};try{edits=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(x){edits={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(edits))}catch(x){}};
-let cur=MONTHS[0],open={},editOn=false;
+const CN={};CATS.forEach(c=>CN[c.id]=c.n);
+const GN={op:'ОПЕРАЦИОННЫЕ ВЫПЛАТЫ',inv:'СТРОЙКА',fin:'КРЕДИТЫ И ЗАЙМЫ'};
+const MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DW=['вс','пн','вт','ср','чт','пт','сб'];
+const MONTHS=['2026-11','2026-12'].concat([1,2,3,4,5,6,7,8,9,10,11,12].map(m=>'2027-'+String(m).padStart(2,'0')));
+const PLANM=MONTHS.slice(1);
+const KEY='fza-astana-pf-edits-v1';let E={};try{E=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(x){E={}}
+const saveE=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(x){}};
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TODAY=iso(new Date());const ddmm=s=>s.slice(8,10)+'.'+s.slice(5,7);
+const TD=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'}));const TK=iso(TD),CM=TK.slice(0,7);
+const dm=s=>s.slice(8,10)+'.'+s.slice(5,7);
+const mlab=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
 const wkOf=s=>{const d=pd(s),f=new Date(d.getFullYear(),d.getMonth(),1);const dow=(f.getDay()+6)%7;return Math.min(5,Math.floor((d.getDate()+dow-1)/7)+1)};
 const daysOf=m=>{const[y,mm]=m.split('-').map(Number);const n=new Date(y,mm,0).getDate();return Array.from({length:n},(_,i)=>iso(new Date(y,mm-1,i+1)))};
-const monName=m=>MON[+m.slice(5)-1]+' '+m.slice(0,4);
-const basePlan={};D.plan.forEach(r=>{const k=r.c+'|'+r.d;(basePlan[k]=basePlan[k]||[]).push(r)});
-const planDay=(c,d)=>{const k=c+'|'+d;if(k in edits)return edits[k];return(basePlan[k]||[]).reduce((s,r)=>s+r.v,0)};
-const factRows={};D.fact.forEach(r=>{const k=r.c+'|'+r.d;(factRows[k]=factRows[k]||[]).push(r)});
+const HOL={'2026-12-16':1,'2026-12-17':1,'2027-01-01':1,'2027-01-02':1,'2027-01-07':1,'2027-03-08':1,'2027-03-20':1,'2027-03-21':1,'2027-03-22':1,'2027-03-23':1,'2027-05-01':1,'2027-05-07':1,'2027-05-09':1,'2027-07-06':1,'2027-08-30':1,'2027-10-25':1,'2027-12-16':1};
+const isWe=s=>{const g=pd(s).getDay();return g===0||g===6||!!HOL[s]};
+/* данные */
+const BP={};D.plan.forEach(r=>{const k=r.c+'|'+r.d;(BP[k]=BP[k]||[]).push(r)});
+const FR={};D.fact.forEach(r=>{const k=r.c+'|'+r.d;(FR[k]=FR[k]||[]).push(r)});
+const KPN={};D.kpn.forEach(k=>KPN[k.d]=(KPN[k.d]||0)+k.v);
 const isIn=c=>c.startsWith('in_');
-const factKnown=(c,d)=>d<=(isIn(c)?D.fact_in_until:D.fact_out_until);
-const factDay=(c,d)=>(factRows[c+'|'+d]||[]).reduce((s,r)=>s+r.v,0);
-const tip=(rows,k)=>rows.map(r=>ddmm(r.d)+' · '+r.w+' — '+fmt(r.v)+(r.n?' ('+r.n+')':'')+(r.e?', оценка':'')).join('\n')+(k&&k in edits?'\nВаша правка: '+fmt(edits[k]):'');
-const kpnBy={};D.kpn.forEach(k=>kpnBy[k.d]=(kpnBy[k.d]||0)+k.v);
-const sum=(c,ds,f)=>ds.reduce((s,d)=>s+f(c,d),0);
-const factSum=(c,ds)=>ds.some(d=>factKnown(c,d))?sum(c,ds.filter(d=>factKnown(c,d)),factDay):null;
-const OUT=CATS.filter(c=>!isIn(c.id)).map(c=>c.id),IN=CATS.filter(c=>isIn(c.id)).map(c=>c.id);
-function periods(m){const days=daysOf(m),out=[];for(let w=1;w<=5;w++){const ds=days.filter(d=>wkOf(d)===w);if(!ds.length)continue;
- out.push({w,ds,label:'Неделя '+w,sub:ddmm(ds[0])+'–'+ddmm(ds[ds.length-1])});
- if(open[m+w])ds.forEach(d=>out.push({day:d,ds:[d],label:ddmm(d),sub:['пн','вт','ср','чт','пт','сб','вс'][(pd(d).getDay()+6)%7]}))}return out}
-function needFor(m){const res={};let bal=m===MONTHS[0]?D.cash_start.v:0;
- daysOf(m).forEach(d=>{bal+=IN.reduce((s,c)=>s+planDay(c,d),0)-OUT.reduce((s,c)=>s+planDay(c,d),0);let n=0;if(bal<0){n=-bal;bal=0}res[d]=n});return res}
-const monthTot=(m,f)=>OUT.reduce((s,c)=>s+sum(c,daysOf(m),f),0);
-const noF=p=>p.ds[0]>TODAY?'':'<span class="no">нет</span>';
-function render(){
- if(cur==='year')return renderYear();
- const P=periods(cur),need=needFor(cur);P.push({ds:daysOf(cur),label:'Месяц',sub:monName(cur)});
- let h='<thead><tr><th rowspan="2">Статья</th>'+P.map(p=>'<th colspan="2" class="n'+(p.w?' wk':'')+'"'+(p.w?' data-w="'+p.w+'"':'')+'>'+esc(p.label)+(p.w?(open[cur+p.w]?' ▾':' ▸'):'')+'<br><span class="sub">'+esc(p.sub)+'</span></th>').join('')+'</tr><tr>'+P.map(()=>'<th class="n sub">план</th><th class="n sub">факт</th>').join('')+'</tr></thead><tbody>';
- const cP=(c,p)=>{const v=sum(c,p.ds,planDay),rows=p.ds.flatMap(d=>basePlan[c+'|'+d]||[]),k=p.day?c+'|'+p.day:'';
-  return '<td class="n p pm'+(p.day?' day':'')+(editOn&&p.day?' ed':'')+(p.ds.some(d=>(c+'|'+d)in edits)?' chg':'')+'"'+(p.day?' data-k="'+esc(k)+'"':'')+(rows.length||(k&&k in edits)?' title="'+esc(tip(rows,k))+'"':'')+'>'+num(v)+'</td>'};
- const cF=(c,p)=>{const v=factSum(c,p.ds),rows=p.ds.flatMap(d=>factRows[c+'|'+d]||[]);return '<td class="n f'+(p.day?' day':'')+'"'+(rows.length?' title="'+esc(tip(rows,''))+'"':'')+'>'+(v===null?noF(p):num(v))+'</td>'};
- const row=(c,n)=>'<tr><td>'+esc(n)+'</td>'+P.map(p=>cP(c,p)+cF(c,p)).join('')+'</tr>';
- const tot=(n,ids)=>'<tr class="tot"><td>'+esc(n)+'</td>'+P.map(p=>{const pv=ids.reduce((s,c)=>s+sum(c,p.ds,planDay),0),fv=ids.map(c=>factSum(c,p.ds));const fk=fv.every(v=>v!==null);
-  return '<td class="n pm">'+num(pv)+'</td><td class="n">'+(fk?num(fv.reduce((s,v)=>s+v,0)):noF(p))+'</td>'}).join('')+'</tr>';
- const sec=t=>'<tr class="sec"><td colspan="'+(P.length*2+1)+'">'+t+'</td></tr>';
- h+=sec('Поступления')+'<tr class="need"><td>Нужно внести учредителям, расчёт</td>'+P.map(p=>'<td class="n pm">'+num(p.ds.reduce((s,d)=>s+need[d],0))+'</td><td></td>').join('')+'</tr>';
- CATS.filter(c=>c.g==='in').forEach(c=>h+=row(c.id,c.n));h+=tot('Итого поступило',IN);
- ['op','inv','fin'].forEach(g=>{h+=sec(GN[g]);CATS.filter(c=>c.g===g).forEach(c=>h+=row(c.id,c.n));
-  if(g==='fin')h+='<tr class="memo"><td>в т.ч. КПН с вознаграждения ФРП — в бюджет</td>'+P.map(p=>'<td class="n pm">'+num(p.ds.reduce((s,d)=>s+(kpnBy[d]||0),0))+'</td><td></td>').join('')+'</tr>';
-  h+=tot('Итого: '+GN[g].toLowerCase(),CATS.filter(c=>c.g===g).map(c=>c.id))});
- h+=tot('Всего выплат',OUT);$('pft').innerHTML=h+'</tbody>';
- const ds=daysOf(cur),inF=IN.reduce((s,c)=>s+(factSum(c,ds)||0),0),frp=['frp84','frp104','frplease'].reduce((s,c)=>s+sum(c,ds,planDay),0);
- $('pfk').innerHTML=[['Нужно внести',fmt(Object.values(need).reduce((s,v)=>s+v,0))+' ₸',monName(cur)],['Выплаты по плану',fmt(monthTot(cur,planDay))+' ₸','все статьи'],['Из них ФРП',fmt(frp)+' ₸','по графикам'],['Внесено по факту',inF?fmt(inF)+' ₸':'—',cur==='2026-12'?'по 21.12 по листу «Инвестиции»':'']].map(k=>'<div><small>'+k[0]+'</small><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join('')}
-function renderYear(){
- const cols=['2026-11'].concat(MONTHS),y27=MONTHS.slice(1);
- const val=(c,m)=>m==='2026-11'?sum(c,daysOf(m),factDay):sum(c,daysOf(m),planDay);
- const needM={};MONTHS.forEach(m=>needM[m]=Object.values(needFor(m)).reduce((s,v)=>s+v,0));
- const line=(n,ids,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(n)+'</td>'+cols.map(m=>'<td class="n">'+num(ids.reduce((s,c)=>s+val(c,m),0))+'</td>').join('')+'<td class="n">'+num(y27.reduce((s,m)=>s+ids.reduce((t,c)=>t+val(c,m),0),0))+'</td></tr>';
- let h='<thead><tr><th>Статья</th>'+cols.map(m=>'<th class="n">'+esc(monName(m))+'<br><span class="sub">'+(m==='2026-11'?'факт':'план')+'</span></th>').join('')+'<th class="n">Итого 2027<br><span class="sub">план</span></th></tr></thead><tbody>';
- h+='<tr class="need"><td>Нужно внести учредителям, расчёт</td><td></td>'+MONTHS.map(m=>'<td class="n">'+num(needM[m])+'</td>').join('')+'<td class="n">'+num(y27.reduce((s,m)=>s+needM[m],0))+'</td></tr>';
- CATS.filter(c=>c.g==='in').forEach(c=>h+=line(c.n,[c.id]));
- ['op','inv','fin'].forEach(g=>{h+='<tr class="sec"><td colspan="'+(cols.length+2)+'">'+GN[g]+'</td></tr>';CATS.filter(c=>c.g===g).forEach(c=>h+=line(c.n,[c.id]));h+=line('Итого: '+GN[g].toLowerCase(),CATS.filter(c=>c.g===g).map(c=>c.id),'tot')});
- h+=line('Всего выплат',OUT,'tot');$('pft').innerHTML=h+'</tbody>';
- const frp27=y27.reduce((s,m)=>s+['frp84','frp104','frplease'].reduce((t,c)=>t+sum(c,daysOf(m),planDay),0),0);
- $('pfk').innerHTML=[['Нужно внести за 2027',fmt(y27.reduce((s,m)=>s+needM[m],0))+' ₸','расчёт по плану'],['Выплаты 2027',fmt(y27.reduce((s,m)=>s+monthTot(m,planDay),0))+' ₸','все статьи'],['Из них ФРП',fmt(frp27)+' ₸','по графикам'],['Выплачено в ноябре 2026',fmt(monthTot('2026-11',factDay))+' ₸','факт по выпискам и кассе']].map(k=>'<div><small>'+k[0]+'</small><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join('')}
-function tabs(){
- $('pfm').innerHTML=MONTHS.map(m=>'<button type="button" data-m="'+m+'"'+(m===cur?' class="on"':'')+'>'+esc(MON[+m.slice(5)-1].slice(0,3)+' '+m.slice(2,4))+'</button>').join('')+'<button type="button" data-m="year"'+(cur==='year'?' class="on"':'')+'>Весь период</button>';
- const ne=Object.keys(edits).length;$('pfe').textContent=editOn?'Закончить правку':'Править план';$('pfe').classList.toggle('on',editOn);$('pfu').hidden=!ne;
- $('pfl').textContent=(editOn?'Раскройте неделю и нажмите на сумму плана в дне; Enter — сохранить. ':'')+(ne?'Ваших правок: '+ne+' (подсвечены). Они сохраняются только в этом браузере.':'')}
-$('pfm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.m;tabs();render()});
-$('pfe').addEventListener('click',()=>{editOn=!editOn;tabs();render()});
-$('pfu').addEventListener('click',()=>{edits={};save();tabs();render()});
-$('pft').addEventListener('click',e=>{const th=e.target.closest('th.wk');if(th){const k=cur+th.dataset.w;open[k]=!open[k];render();return}
- const td=e.target.closest('td.ed');if(!td||td.querySelector('input'))return;const k=td.dataset.k,[c,d]=k.split('|');
- const inp=document.createElement('input');inp.inputMode='numeric';inp.value=planDay(c,d)||'';inp.setAttribute('aria-label','План на '+ddmm(d));td.textContent='';td.appendChild(inp);inp.focus();inp.select();
- let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const v=Math.round(Number(String(inp.value).replace(/\s/g,'').replace('\u2212','-').replace(',','.'))||0);const base=(basePlan[k]||[]).reduce((s,r)=>s+r.v,0);if(v===base)delete edits[k];else edits[k]=v;save()}tabs();render()};
- inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true))});
-$('pfc').addEventListener('click',()=>{const t=[...$('pft').rows].map(tr=>[...tr.cells].map(c=>c.textContent.replace(/\s+/g,' ').replace(/(\d) (?=\d)/g,'$1').trim()).join('\t')).join('\n');
- navigator.clipboard.writeText(t).then(()=>$('pfx').textContent='Таблица скопирована — вставьте в Excel.',()=>$('pfx').textContent='Браузер не дал скопировать: выделите таблицу мышью.')});
-const outNov=monthTot('2026-11',factDay);
-const frpBase=MONTHS.slice(1).reduce((s,m)=>s+['frp84','frp104','frplease'].reduce((t,c)=>t+daysOf(m).reduce((u,d)=>u+(basePlan[c+'|'+d]||[]).reduce((x,r)=>x+r.v,0),0),0),0);
-$('pfx').textContent='Проверка: выплаты ноября по факту '+fmt(outNov)+' ₸ = выписки 87 826 406 + касса 5 475 903 '+(outNov===93302309?'✓':'✗')+' · ФРП 2027 по графикам '+fmt(frpBase)+' ₸ = лист «По годам» 418 650 758 '+(Math.abs(frpBase-418650758)<=2?'✓':'✗')+' · данные на '+D.updated+'.';
-tabs();render();
+const OUT=CATS.filter(c=>!isIn(c.id)).map(c=>c.id),INC=CATS.filter(c=>isIn(c.id)).map(c=>c.id);
+const basePlan=(c,d)=>(BP[c+'|'+d]||[]).reduce((s,r)=>s+r.v,0);
+const pl=(c,d)=>{const k=c+'|'+d;return k in E?E[k]:basePlan(c,d)};
+const fa=(c,d)=>(FR[c+'|'+d]||[]).reduce((s,r)=>s+r.v,0);
+const fUntil=c=>c==='IN'||isIn(c)?D.fact_in_until:D.fact_out_until;
+const fKnown=(c,d)=>d<=fUntil(c);
+/* «нужно внести»: деньги не уходят в минус — недостающее вносят учредители */
+let NEED={},BAL0={},BAL1={};
+function calcNeed(){NEED={};BAL0={};BAL1={};let bal=D.cash_start.v;
+ PLANM.forEach(m=>daysOf(m).forEach(d=>{BAL0[d]=bal;bal+=['in_loan','in_other'].reduce((s,c)=>s+pl(c,d),0)-OUT.reduce((s,c)=>s+pl(c,d),0);let n=0;if(bal<0){n=-bal;bal=0}NEED[d]=n;BAL1[d]=bal}))}
+calcNeed();
+/* значение строки за набор дней: b — план, fact — факт */
+function val(ds,id,k){let s=0;
+ ds.forEach(d=>{if(k==='b'){if(d<PLANM[0])return;
+   if(id==='IN')s+=NEED[d]+pl('in_loan',d)+pl('in_other',d);else if(id==='in_own')s+=NEED[d];else if(id==='OUT')s+=OUT.reduce((t,c)=>t+pl(c,d),0);else if(id==='KPN')s+=KPN[d]||0;
+   else if(id.startsWith('G:'))s+=CATS.filter(c=>c.g===id.slice(2)).reduce((t,c)=>t+pl(c.id,d),0);else if(id==='NET')s+=NEED[d]+pl('in_loan',d)+pl('in_other',d)-OUT.reduce((t,c)=>t+pl(c,d),0);else s+=pl(id,d)}
+  else{const f=c=>fKnown(c,d)?fa(c,d):0;
+   if(id==='IN')s+=INC.reduce((t,c)=>t+f(c),0);else if(id==='OUT')s+=OUT.reduce((t,c)=>t+f(c),0);else if(id==='KPN')return;
+   else if(id.startsWith('G:'))s+=CATS.filter(c=>c.g===id.slice(2)).reduce((t,c)=>t+f(c.id),0);else if(id==='NET')s+=INC.reduce((t,c)=>t+f(c),0)-OUT.reduce((t,c)=>t+f(c),0);else s+=f(id)}});return s}
+const known=(ds,id)=>{if(id==='KPN')return false;if(id==='NET'||id==='BAL0'||id==='BAL1')return ds.some(d=>fKnown('OUT',d));return ds.some(d=>fKnown(id.startsWith('G:')?'OUT':id,d))};
+function rowsDef(){const R=[{id:'BAL0',lab:'Деньги на начало',bal:1},{sec:'ПОСТУПЛЕНИЯ'},{id:'IN',lab:'Итого поступлений',big:1,inc:1},
+ {id:'in_own',lab:'Взносы учредителей (план = нужно внести)',inc:1,noed:1},{id:'in_loan',lab:CN.in_loan,inc:1},{id:'in_other',lab:CN.in_other,inc:1},
+ {sec:'ВЫПЛАТЫ'},{id:'OUT',lab:'Итого выплат',big:1}];
+ ['op','inv','fin'].forEach(g=>{R.push({sec:GN[g]});CATS.filter(c=>c.g===g).forEach(c=>R.push({id:c.id,lab:c.n}));if(g==='fin')R.push({id:'KPN',lab:'в т.ч. КПН с вознаграждения ФРП — в бюджет',noed:1,memo:1});R.push({id:'G:'+g,lab:'Итого: '+GN[g].toLowerCase(),sub:1,noed:1})});
+ R.push({id:'NET',lab:'Чистый поток (поступления − выплаты)',net:1},{id:'BAL1',lab:'Деньги на конец',bal:1});return R}
+function balV(ds,id,k){const d0=ds[0],d1=ds[ds.length-1];
+ if(k==='b'){if(d1<PLANM[0])return 0;return id==='BAL0'?(BAL0[d0]??D.cash_start.v):BAL1[d1]}
+ if(id==='BAL0'&&d0===D.cash_start.d)return D.cash_start.v;return null}
+const hot=(r,p,f)=>{if(r.bal||r.net)return f<0;if(r.inc)return p-f>5e4&&f<p*0.9;return f>p*1.1&&f-p>5e4};
+/* состояние */
+const S={m:TK.slice(0,7)>='2026-12'&&TK.slice(0,7)<='2027-12'?CM:'2026-12',v:'w',wk:null};try{S.v=localStorage.getItem('fza_pf_v')||'w'}catch(x){}
+let OPEN={},EDIT=false;
+function chips(){let y=null;$('pfm').innerHTML=MONTHS.map(k=>{const yr=k.slice(0,4)!==y?'<span class="yr">'+k.slice(0,4)+'</span>':'';y=k.slice(0,4);
+ return yr+'<button class="mo'+(k===S.m?' on':'')+(k>CM?' fu':'')+(k===CM?' cu':'')+'" data-m="'+k+'">'+MN[+k.slice(5)-1]+'</button>'}).join('');
+ $('pfm').querySelectorAll('.mo').forEach(b=>b.onclick=()=>{S.m=b.dataset.m;S.wk=null;OPEN={};chips();draw()})}
+function cols(){const m=S.m,days=daysOf(m),L=[];
+ if(S.v==='m')return MONTHS.map(k=>{const ds=daysOf(k);return {lab:mlab(k).replace(/^./,c=>c.toUpperCase()),sub:k<PLANM[0]?'только факт':k===CM?'текущий':'',ds,mk:k,fu:ds[0]>TK&&!ds.some(d=>fKnown('IN',d)),td:k===CM}});
+ for(let w=1;w<=5;w++){const ds=days.filter(d=>wkOf(d)===w);if(!ds.length)continue;const td=ds.includes(TK);
+  if(S.v==='d'&&OPEN[w]){ds.forEach(d=>L.push({lab:dm(d),sub:DW[pd(d).getDay()],ds:[d],dk:d,wk:w,we:isWe(d),td:d===TK,fu:d>TK&&!fKnown('IN',d)}));L.push({lab:'Итого нед. '+w,sub:dm(ds[0])+'–'+dm(ds[ds.length-1]),ds,wn:w,wkt:1,td,fu:ds[0]>TK})}
+  else L.push({lab:'Неделя '+w,sub:dm(ds[0])+'–'+dm(ds[ds.length-1]),ds,wn:w,td,fu:ds[0]>TK})}
+ return L}
+function draw(){
+ const m=S.m,cur=m===CM,fut=m>CM;
+ const ed=Object.keys(E).length;
+ $('pfsub').innerHTML='ФЗ Астана · '+mlab(m)+(cur?' · факт по '+TD.getDate()+' '+MG[TD.getMonth()]:fut?' · будущий месяц':' · месяц закрыт')+' · план = графики ФРП, реестр оплат и расчёт «нужно внести»'+(ed?' + ваши правки (видны только в этом браузере)':'')+' · факт — выписки банков и касса: поступления по '+dm(D.fact_in_until)+', выплаты по '+dm(D.fact_out_until)+' · данные на '+esc(D.updated);
+ $('pfvt').textContent=(S.v==='d'?'По дням':S.v==='w'?'По неделям':'По месяцам')+' · '+(S.v==='m'?'ноябрь 2026 — декабрь 2027':mlab(m))+' · факт и план';
+ $('pfvs').textContent=S.v==='d'?'Кнопки «Показать неделю» или клик по заголовку недели раскрывают её дни. Серые колонки — выходные и праздники.':S.v==='w'?'Недели месяца: 1-я — с 1-го числа до воскресенья, дальше пн–вс.':'Клик по месяцу — открыть его по дням. Ноябрь 2026 — только факт: план начинается с декабря.';
+ const NW=Math.max(...daysOf(m).map(wkOf));
+ $('pfoc').style.display=S.v==='d'?'':'none';
+ $('pfoc').innerHTML='<span class="lbl">Показать неделю</span>'+Array.from({length:NW},(_,i)=>i+1).map(w=>{const ds=daysOf(m).filter(d=>wkOf(d)===w);return '<button class="mo wn'+(OPEN[w]?' on':'')+'" data-w="'+w+'"><b>'+w+'</b><small>'+dm(ds[0])+'–'+dm(ds[ds.length-1])+'</small></button>'}).join('')+'<button class="mo" data-a="all">все дни месяца</button><button class="mo" data-a="none">свернуть до недель</button>';
+ $('pfoc').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.w){OPEN[+b.dataset.w]=!OPEN[+b.dataset.w]}else if(b.dataset.a==='all'){for(let w=1;w<=NW;w++)OPEN[w]=1}else OPEN={};draw()});
+ matrix();payees();check();
+ $('pfe').textContent=EDIT?'✓ Закончить правку':'✎ Править план';$('pfe').classList.toggle('on',EDIT);
+ $('pfebar').style.display=EDIT?'':'none';$('pfreset').style.display=ed?'':'none';$('pfedn').textContent=ed?'Ваших правок: '+ed+' дн.-статей.':''}
+function matrix(){const L=cols(),R=rowsDef(),all=S.v==='m'?[].concat(...L.map(c=>c.ds)):daysOf(S.m);
+ const A=L.concat([{lab:'Итого',sub:S.v==='m'?'14 месяцев':'весь месяц',tot:1,ds:all}]);
+ const cl=c=>(c.fu?'p':'f')+(c.we?' we':'')+(c.td?' td':'')+(c.tot?' tot':'')+(c.wkt?' wkc':'');
+ let h='<thead><tr><th rowspan="2">Статья<small>суммы в ₸</small></th>'+A.map(c=>'<th colspan="2" class="'+cl(c)+((c.wn&&S.v==='d')||c.mk?' clk':'')+'"'+(c.mk?' data-m="'+c.mk+'"':'')+(c.wn&&S.v==='d'?' data-w="'+c.wn+'"':'')+'>'+esc(c.lab)+'<small>'+esc(c.sub||'')+'</small></th>').join('')+'</tr><tr>'+A.map(c=>'<th class="sp '+cl(c)+'">план</th><th class="sf '+cl(c)+'">факт</th>').join('')+'</tr></thead><tbody>';
+ const cell=(c,r)=>{let p,f,kn;
+  if(r.bal){p=balV(c.ds,r.id,'b');f=balV(c.ds,r.id,'f');kn=f!==null}else{p=val(c.ds,r.id,'b');kn=known(c.ds,r.id);f=kn?val(c.ds,r.id,'f'):0}
+  const edc=EDIT&&!r.noed&&!r.bal&&!r.big&&!r.net&&c.ds[c.ds.length-1]>=PLANM[0];
+  const chg=!r.bal&&c.ds.some(d=>(r.id+'|'+d) in E);
+  const tp=r.bal||r.id.startsWith('G:')||r.big||r.net?'':tipRows(r.id,c.ds);
+  return '<td class="vp '+cl(c)+(edc?' ed':'')+(chg?' chg':'')+'"'+(edc?' data-r="'+r.id+'" data-c="'+c.ds[0]+'_'+c.ds[c.ds.length-1]+'"':'')+(tp.p?' title="'+esc(tp.p)+'"':'')+'>'+(c.ds[c.ds.length-1]<PLANM[0]&&!r.bal?'<span class="nf">·</span>':r.bal&&c.ds[c.ds.length-1]<PLANM[0]?'<span class="nf">—</span>':th(p))+'</td>'+
+   '<td class="vf '+cl(c)+(kn&&c.ds[c.ds.length-1]>=PLANM[0]&&hot(r,p,f)?' hot':'')+'"'+(tp.f?' title="'+esc(tp.f)+'"':'')+'>'+(kn?th(f):'<span class="nf">—</span>')+'</td>'};
+ R.forEach(r=>{if(r.sec){h+='<tr class="grp"><td>'+r.sec+'</td><td colspan="'+(A.length*2)+'"></td></tr>';return}
+  h+='<tr class="'+(r.big?'big':r.net||r.bal?'tt':r.sub?'big':'it')+(r.memo?' memo':'')+'"><td>'+esc(r.lab)+'</td>'+A.map(c=>cell(c,r)).join('')+'</tr>';
+  if(r.big&&!r.sub){h+='<tr class="dv"><td>Отклонение: факт − план</td>'+A.map(c=>{const kn=known(c.ds,r.id);const p=val(c.ds,r.id,'b'),v=val(c.ds,r.id,'f')-p,bad=r.inc?v<0:v>0;return '<td colspan="2" class="cc '+cl(c)+(!kn||Math.abs(v)<1?'':bad?' up':' dn')+'">'+(kn&&c.ds[c.ds.length-1]>=PLANM[0]?(v>0?'+':'')+th(v):'')+'</td>'}).join('')+'</tr>';
+   h+='<tr class="dv cu"><td>Исполнение</td>'+A.map(c=>{const kn=known(c.ds,r.id),p=val(c.ds,r.id,'b');return '<td colspan="2" class="cc '+cl(c)+'">'+(kn&&p&&!c.td?pc(val(c.ds,r.id,'f')/p):'')+'</td>'}).join('')+'</tr>'}});
+ $('pfmx').innerHTML=h+'</tbody>';
+ $('pfmn').textContent='Суммы в тенге. Под каждым периодом две колонки: план и факт. «—» — факта ещё нет: выплаты по выпискам загружены по '+dm(D.fact_out_until)+', взносы — по '+dm(D.fact_in_until)+'. Красным: поступление меньше плана на 10%+, выплата больше плана на 10%+, деньги в минусе. Наведите на сумму — кому и за что.';
+ $('pfmx').querySelectorAll('th[data-m]').forEach(t=>t.onclick=()=>{S.m=t.dataset.m;S.v='d';OPEN={};segs();chips();draw()});
+ $('pfmx').querySelectorAll('th[data-w]').forEach(t=>t.onclick=()=>{const w=+t.dataset.w;OPEN[w]=!OPEN[w];draw()});
+ $('pfmx').querySelectorAll('td.ed').forEach(td=>td.onclick=()=>editCell(td))}
+function tipRows(id,ds){if(id==='in_own'){const n=ds.reduce((s,d)=>s+(NEED[d]||0),0);return {p:n?'Нужно внести: выплаты дня больше денег на счетах на эту сумму':'',f:ds.flatMap(d=>fKnown(id,d)?FR[id+'|'+d]||[]:[]).map(r=>dm(r.d)+' · '+r.w+' — '+fmt(r.v)+(r.n?' ('+r.n+')':'')).join('\n')}}
+ if(id==='KPN')return {p:D.kpn.filter(k=>ds.includes(k.d)).map(k=>dm(k.d)+' · КПН за '+k.m+' — '+fmt(k.v)).join('\n'),f:''};
+ const P=ds.flatMap(d=>BP[id+'|'+d]||[]),F=ds.flatMap(d=>fKnown(id,d)?FR[id+'|'+d]||[]:[]),ed=ds.filter(d=>(id+'|'+d) in E);
+ return {p:P.slice(0,15).map(r=>dm(r.d)+' · '+r.w+' — '+fmt(r.v)+(r.n?' ('+r.n+')':'')+(r.e?', оценка':'')).join('\n')+(P.length>15?'\n… ещё '+(P.length-15):'')+(ed.length?'\nВаши правки: '+ed.map(d=>dm(d)+' → '+fmt(E[id+'|'+d])).join(', '):''),
+  f:F.map(r=>dm(r.d)+' · '+r.w+' — '+fmt(r.v)+(r.n?' ('+r.n+')':'')).join('\n')}}
+function editCell(td){if(td.querySelector('input'))return;const id=td.dataset.r,[a,b]=td.dataset.c.split('_');
+ const ds=[];for(let d=pd(a);iso(d)<=b;d.setDate(d.getDate()+1))ds.push(iso(d));const cur=ds.reduce((s,d)=>s+pl(id,d),0);
+ const inp=document.createElement('input');inp.className='ei';inp.inputMode='numeric';inp.value=cur||'';td.textContent='';td.appendChild(inp);inp.focus();inp.select();
+ let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const V=Math.round(Number(String(inp.value).replace(/\s/g,'').replace('−','-').replace(',','.'))||0);setPeriod(id,ds,V);calcNeed()}draw()};
+ inp.onkeydown=e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)};inp.onblur=()=>done(true)}
+function setPeriod(id,ds,V){ds=ds.filter(d=>d>=PLANM[0]);let ok=ds.filter(d=>d>=TK);if(!ok.length)ok=ds;const fixed=ds.filter(d=>!ok.includes(d)).reduce((s,d)=>s+pl(id,d),0);
+ const cur=ok.reduce((s,d)=>s+pl(id,d),0),need=V-fixed;let vals;
+ if(cur){let acc=0;vals=ok.map((d,i)=>{if(i===ok.length-1)return need-acc;const v=Math.round(need*pl(id,d)/cur);acc+=v;return v})}
+ else{const w=ok.find(d=>!isWe(d))||ok[0];vals=ok.map(d=>d===w?need:0)}
+ ok.forEach((d,i)=>{const k=id+'|'+d;if(vals[i]===basePlan(id,d))delete E[k];else E[k]=vals[i]});saveE()}
+function payees(){const m=S.m,days=daysOf(m),NW=Math.max(...days.map(wkOf));if(S.wk==null)S.wk=m===CM?wkOf(TK):1;if(S.wk>NW)S.wk=1;
+ const ds=days.filter(d=>wkOf(d)===S.wk);
+ $('pfpt').textContent='Кому платим и кто внёс · неделя '+S.wk+' · '+dm(ds[0])+'–'+dm(ds[ds.length-1]);
+ $('pfpw').innerHTML='<span class="lbl">Неделя</span>'+Array.from({length:NW},(_,i)=>i+1).map(w=>{const x=days.filter(d=>wkOf(d)===w);return '<button class="mo wn'+(w===S.wk?' on':'')+'" data-w="'+w+'"><b>'+w+'</b><small>'+dm(x[0])+'–'+dm(x[x.length-1])+'</small></button>'}).join('');
+ $('pfpw').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.wk=+b.dataset.w;payees()});
+ const bl=[];CATS.forEach(c=>{const P=ds.flatMap(d=>{const k=c.id+'|'+d;if(k in E)return E[k]?[{d,w:'Ваша правка плана',v:E[k]}]:[];return BP[k]||[]}),F=ds.flatMap(d=>fKnown(c.id,d)?FR[c.id+'|'+d]||[]:[]);
+  let ln=F.map(r=>({d:r.d,w:r.w,n:r.n,v:r.v,t:'факт'}));if(!F.length)ln=P.map(r=>({d:r.d,w:r.w,n:r.n,v:r.v,t:'план'+(r.e?', оценка':'')}));
+  if(c.id==='in_own'&&!F.length){const n=ds.reduce((s,d)=>s+(NEED[d]||0),0);if(n)ln=ds.filter(d=>NEED[d]).map(d=>({d,w:'Нужно внести',v:NEED[d],t:'расчёт'}))}
+  if(ln.length)bl.push('<div class="pg"><div class="pgh"><span>'+esc(c.n)+'</span><span>'+th(ln.reduce((s,r)=>s+r.v,0))+'</span></div>'+ln.map(r=>'<div class="ln"><span class="nm" title="'+esc(r.n||'')+'">'+esc(r.w)+(r.n?' · <span class="sb">'+esc(r.n)+'</span>':'')+'</span><span class="sb">'+dm(r.d)+' · '+r.t+'</span><b>'+th(r.v)+'</b></div>').join('')+'</div>')});
+ $('pfpl').innerHTML=bl.length?bl.join(''):'<div class="empty">На этой неделе платежей и взносов нет.</div>'}
+function check(){const ok=(a,b)=>Math.abs(a-b)<2?'✅':'❌';const nov=daysOf('2026-11'),outNov=val(nov,'OUT','f');
+ const frp=PLANM.slice(1).reduce((s,m)=>s+['frp84','frp104','frplease'].reduce((t,c)=>t+daysOf(m).reduce((u,d)=>u+basePlan(c,d),0),0),0);
+ const md=daysOf(S.m),ci=val(md,'IN','b'),co=val(md,'OUT','b'),sc=CATS.filter(c=>!isIn(c.id)).reduce((s,c)=>s+val(md,c.id,'b'),0);
+ $('pfchk').innerHTML='Проверка: выплаты ноября по факту '+fmt(outNov)+' ₸ = выписки 87 826 406 + касса 5 475 903 '+ok(outNov,93302309)+' · ФРП 2027 по графикам '+fmt(frp)+' ₸ = лист «По годам» 418 650 758 '+(Math.abs(frp-418650758)<=2?'✅':'❌')+' · сумма статей = итог выплат '+ok(sc,co)+(S.m>=PLANM[0]?' · деньги: начало + поступления − выплаты = конец '+ok(balV(md,'BAL0','b')+ci-co,balV(md,'BAL1','b')):'')}
+function segs(){document.querySelectorAll('#pfvw button').forEach(x=>x.classList.toggle('on',x.dataset.v===S.v))}
+document.querySelectorAll('#pfvw button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;try{localStorage.setItem('fza_pf_v',S.v)}catch(x){}segs();draw()});
+$('pfe').onclick=()=>{EDIT=!EDIT;draw()};
+$('pfreset').onclick=()=>{E={};saveE();calcNeed();draw()};
+$('pfxl').onclick=()=>{const sub=$('pfsub').textContent;XL.save(XL.build([{name:S.v==='d'?'По дням':S.v==='w'?'По неделям':'По месяцам',title:$('pfvt').textContent,sub,rows:XL.fromTable($('pfmx')),hdr:2,w0:44,wn:13}]),'ФЗ Астана ДДС план-факт '+mlab(S.m)+' на '+dm(TK)+'.'+TK.slice(0,4)+'.xlsx')};
+segs();chips();draw();
 }
 }
 </script>
