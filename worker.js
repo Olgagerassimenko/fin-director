@@ -120,9 +120,44 @@ async function handleGallery(request, env, url) {
   return galJson({ error: "неизвестный запрос" }, 404);
 }
 
+
+// ── Сайт Астаны /astana/: вход по паролю (23.12.2026, решение Ольги) ──
+// В репозитории только SHA-256 пароля. После входа — cookie на 30 дней для /astana.
+const ASTANA_HASH = "91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8";
+const ASTANA_COOKIE = "fza_astana";
+function astanaLoginPage(msg) {
+  const html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вход — ФЗ Астана</title>'
+    + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f7fb;font:16px/1.5 system-ui,sans-serif;color:#0f172a}'
+    + 'form{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 26px;width:min(92vw,340px);box-shadow:0 10px 30px -20px rgba(15,23,42,.4)}'
+    + 'h1{font-size:22px;margin:0 0 4px}p{margin:0 0 16px;color:#64748b;font-size:14px}input{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px}'
+    + 'button{margin-top:12px;width:100%;font:inherit;font-weight:600;padding:12px;border:0;border-radius:10px;background:#7c3aed;color:#fff;cursor:pointer}.e{color:#dc2626;font-size:14px;margin-top:10px}</style></head>'
+    + '<body><form method="POST" action="/astana/__login"><h1>ФЗ Астана</h1><p>Финансы проекта. Введите пароль.</p>'
+    + '<input type="password" name="p" autocomplete="current-password" autofocus aria-label="Пароль"><button type="submit">Войти</button>'
+    + (msg ? '<div class="e">' + msg + '</div>' : '') + '</form></body></html>';
+  return new Response(html, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+async function astanaGate(request, url) {
+  const token = await sha256hex("fza-astana|" + ASTANA_HASH);
+  if (url.pathname === "/astana/__login" && request.method === "POST") {
+    let p = "";
+    try { const f = await request.formData(); p = String(f.get("p") || ""); } catch (e) {}
+    if ((await sha256hex(p)) !== ASTANA_HASH) return astanaLoginPage("Неверный пароль");
+    return new Response(null, { status: 303, headers: {
+      "location": "/astana/", "cache-control": "no-store",
+      "set-cookie": ASTANA_COOKIE + "=" + token + "; Path=/astana; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax" } });
+  }
+  const ck = request.headers.get("cookie") || "";
+  const ok = ck.split(/;\s*/).some((c) => c === ASTANA_COOKIE + "=" + token);
+  return ok ? null : astanaLoginPage("");
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/astana" || url.pathname.indexOf("/astana/") === 0) {
+      const _g = await astanaGate(request, url);
+      if (_g) return _g;
+    }
     if (url.pathname === "/dz_kz.js") {
       /* Файл из репозитория главнее сборки воркера. Ночная сборка
          (parse_dz_kz.py) считает по той же книге, но отдаёт заметно больше:
