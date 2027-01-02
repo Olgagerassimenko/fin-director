@@ -76,7 +76,7 @@ tr.cur td{background:#fff7ea}
     <h1>📑 Реализация в 1С</h1>
     <div class="sub">Сколько дохода уже внесено в бухгалтерскую базу, помесячно, и сколько ещё не внесено по сравнению с айко.
       Пока месяц не внесён целиком, любой отчёт из 1С — налоги, баланс, ОПиУ для банка — показывает заниженный доход.</div>
-    <span class="asof">Данные 1С на 02.01.2027 01:27</span>
+    <span class="asof">Данные 1С на 02.01.2027 06:36</span>
   </div>
 
   <div class="grid k4" id="kpi"></div>
@@ -117,7 +117,7 @@ tr.cur td{background:#fff7ea}
 </div>
 <script src="nav.js"></script>
 <script>
-var D = {"org": "группа Фуд Завод", "bin": "210340021859", "year": 2027, "asof": "02.01.2027 01:27", "curMonth": 1, "months": [{"m": 1, "v1c": 0, "iiko": null, "np": 0, "npn": 0, "diff": null, "pct": null}], "accounts": [{"code": "6010", "name": "Доход от реализации продукции и оказания услуг", "sign": 1, "months": [{"m": 1, "dr": 0, "cr": 0}]}, {"code": "6020", "name": "Возврат проданной продукции", "sign": -1, "months": [{"m": 1, "dr": 0, "cr": 0}]}, {"code": "6030", "name": "Скидки с цены и продаж", "sign": -1, "months": [{"m": 1, "dr": 0, "cr": 0}]}], "orgs": [], "npTotal": 0, "npCount": 0, "docEntity": "Document_РеализацияТоваровУслуг", "docFound": []};
+var D = {"org": "группа Фуд Завод", "bin": "210340021859", "year": 2027, "asof": "02.01.2027 06:36", "curMonth": 1, "months": [{"m": 1, "v1c": 0, "iiko": null, "np": 0, "npn": 0, "diff": null, "pct": null}], "accounts": [{"code": "6010", "name": "Доход от реализации продукции и оказания услуг", "sign": 1, "months": [{"m": 1, "dr": 0, "cr": 0}]}, {"code": "6020", "name": "Возврат проданной продукции", "sign": -1, "months": [{"m": 1, "dr": 0, "cr": 0}]}, {"code": "6030", "name": "Скидки с цены и продаж", "sign": -1, "months": [{"m": 1, "dr": 0, "cr": 0}]}], "orgs": [], "npTotal": 0, "npCount": 0, "docEntity": "Document_РеализацияТоваровУслуг", "docFound": []};
 var MN = ['','январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 function f(x){ return (x===null||x===undefined) ? '—' : Math.round(x).toLocaleString('ru-RU').replace(/,/g,' '); }
 function pct(x){ return (x===null||x===undefined) ? '—' : (x*100).toFixed(1).replace('.',',')+'%'; }
